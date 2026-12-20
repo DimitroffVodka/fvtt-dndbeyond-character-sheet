@@ -1,0 +1,73 @@
+/*
+ * Base styles for Foundry v14.
+ *
+ * The original sheet was built on top of the dnd5e system's old (v2.x) stylesheet,
+ * which no longer exists. These rules recreate the parts of that look the sheet
+ * relied on: the parchment background, dark text and borderless inputs.
+ * They load before dndbeyond-character-sheet.css, so the original rules still win.
+ */
+
+.dndbcs.sheet.actor.character .window-content {
+  background: url("../../../ui/parchment.jpg") repeat;
+  color: #191813;
+  font-family: Roboto, Signika, sans-serif;
+  font-size: 13px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.dndbcs.sheet.actor.character .dndbcs-sheet {
+  height: 100%;
+}
+
+.dndbcs.sheet.actor.character h1,
+.dndbcs.sheet.actor.character h4 {
+  font-family: Roboto, sans-serif;
+  color: inherit;
+  border: none;
+  margin: 0;
+}
+
+.dndbcs.sheet.actor.character ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dndbcs.sheet.actor.character a {
+  color: inherit;
+}
+
+.dndbcs.sheet.actor.character input[type="text"],
+.dndbcs.sheet.actor.character select {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-shadow: none;
+  color: #191813;
+  font-family: inherit;
+  height: auto;
+  min-height: 0;
+  padding: 1px 3px;
+  outline: none;
+}
+
+.dndbcs.sheet.actor.character input[type="text"]:hover,
+.dndbcs.sheet.actor.character input[type="text"]:focus,
+.dndbcs.sheet.actor.character select:hover {
+  border-color: #7a7971;
+  box-shadow: none;
+}
+
+.dndbcs.sheet.actor.character .rollable:hover {
+  cursor: pointer;
+  color: #000;
+  text-shadow: 0 0 10px #c53131;
+}
+
+.dndbcs.sheet.actor.character .dndbcs-placeholder {
+  padding: 20px;
+  text-align: center;
+  font-style: italic;
+  color: #7a7971;
+}

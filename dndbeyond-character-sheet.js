@@ -10,13 +10,22 @@ function defineSheetClass() {
   const { CharacterActorSheet } = dnd5e.applications.actor;
 
   return class DNDBeyondCharacterSheet5e extends CharacterActorSheet {
+    constructor(options={}) {
+      // dnd5e remembers one window size for all character sheets. This sheet is much
+      // wider than the system's, so it keeps its own remembered size instead.
+      const { width, height } = game.user.getFlag(MODULE_ID, "sheetSize") ?? {};
+      options.position ??= {};
+      options.position.width ??= width ?? DNDBeyondCharacterSheet5e.DEFAULT_OPTIONS.position.width;
+      options.position.height ??= height ?? DNDBeyondCharacterSheet5e.DEFAULT_OPTIONS.position.height;
+      super(options);
+    }
 
     /** @override */
     static DEFAULT_OPTIONS = {
       actions: {
         dndbcsCycleProficiency: DNDBeyondCharacterSheet5e.#cycleProficiency
       },
-      classes: ["dndbcs"],
+      classes: ["dndbcs", "themed", "theme-light"],
       position: {
         width: 1220,
         height: 940
@@ -69,6 +78,28 @@ function defineSheetClass() {
 
     /** @override */
     _renderModeToggle() {}
+
+    /**
+     * Save this sheet's window size under the module's own flag (see constructor).
+     * @override
+     */
+    _onPosition(position) {
+      this._dndbcsSaveSize ??= foundry.utils.debounce(({ width, height }) => {
+        if ( !Number.isFinite(width) || !Number.isFinite(height) ) return;
+        game.user.setFlag(MODULE_ID, "sheetSize", { width, height });
+      }, 250);
+      this._dndbcsSaveSize(position);
+    }
+
+    /**
+     * dnd5e injects attunement and spell slot controls into its own templates.
+     * This sheet draws those itself, so skip the injection.
+     * @override
+     */
+    _renderAttunement(context, options) {}
+
+    /** @override */
+    _renderSpellbook(context, options) {}
 
     /** @override */
     async _preparePartContext(partId, context, options) {

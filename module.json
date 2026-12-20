@@ -19,6 +19,7 @@
     "dndbeyond-character-sheet.js"
   ],
   "styles": [
+    "css/dndbeyond-v14-base.css",
     "css/dndbeyond-character-sheet.css"
   ],
   "relationships": {
