@@ -30,7 +30,8 @@ function defineSheetClass() {
         dndbcsActionFilter: DNDBeyondCharacterSheet5e.#setActionFilter,
         dndbcsActivity: DNDBeyondCharacterSheet5e.#onActivity,
         dndbcsOpenItem: DNDBeyondCharacterSheet5e.#openItem,
-        dndbcsUsePip: DNDBeyondCharacterSheet5e.#onUsePip
+        dndbcsUsePip: DNDBeyondCharacterSheet5e.#onUsePip,
+        dndbcsToggleContainer: DNDBeyondCharacterSheet5e.#toggleContainer
       },
       classes: ["dndbcs", "themed", "theme-light"],
       position: {
@@ -118,6 +119,12 @@ function defineSheetClass() {
      * @type {string}
      */
     _dndbcsActionFilter = "all";
+
+    /**
+     * Containers the user has folded shut on the Inventory tab. Containers start open.
+     * @type {Set<string>}
+     */
+    _dndbcsClosedContainers = new Set();
 
     /**
      * Show or hide item rows to match the active filter buttons and search text.
@@ -253,6 +260,21 @@ function defineSheetClass() {
 
       // Physical items that sit at the top level (not inside a container).
       const physical = items.filter(i => i.system.isPhysical && !this.actor.items.has(i.system.container));
+      // Each container row lists the items inside it (and inside any containers within it).
+      const addContents = (row, depth=0) => {
+        row.isContainer = true;
+        row.isOpen = !this._dndbcsClosedContainers.has(row.id);
+        row.contents = rowsFor(items.filter(i => i.system.container === row.id)).sort((a, b) => a.item.sort - b.item.sort);
+        row.capacity = row.item.system.capacity?.weight?.value || null;
+        for ( const child of row.contents ) {
+          child.depth = depth + 1;
+          if ( child.item.type === "container" ) addContents(child, depth + 1);
+        }
+      };
+      for ( const item of items.filter(i => i.type === "container") ) {
+        const row = rows.get(item.id);
+        if ( row && !row.contents ) addContents(row, row.depth ?? 0);
+      }
       const inventoryTypes = ["weapon", "equipment", "consumable", "tool", "container", "loot"];
       const inventory = inventoryTypes.map(type => ({
         type,
@@ -566,7 +588,9 @@ function defineSheetClass() {
         img: item.img,
         quantity: system.quantity,
         isStack: (system.quantity ?? 1) > 1,
-        weight: ctx.totalWeight,
+        // dnd5e only prepares weights for top-level items, so work it out for items inside containers.
+        weight: ctx.totalWeight ?? (system.weight?.value
+          ? Math.round(system.weight.value * (system.quantity ?? 1) * 100) / 100 : undefined),
         canEquip: "equipped" in system,
         equipped: system.equipped,
         attunement: system.attunement ? (system.attuned ? "attuned" : "required") : null,
@@ -626,6 +650,20 @@ function defineSheetClass() {
       if ( filters.has(filter) ) filters.delete(filter);
       else filters.add(filter);
       this._applyDNDBFilters();
+    }
+
+    /**
+     * Open or fold shut a container's contents on the Inventory tab.
+     * @this {DNDBeyondCharacterSheet5e}
+     * @param {PointerEvent} event
+     * @param {HTMLElement} target
+     */
+    static #toggleContainer(event, target) {
+      const id = target.closest("[data-item-id]")?.dataset.itemId;
+      if ( !id ) return;
+      if ( this._dndbcsClosedContainers.has(id) ) this._dndbcsClosedContainers.delete(id);
+      else this._dndbcsClosedContainers.add(id);
+      return this.render();
     }
 
     /**
@@ -771,7 +809,7 @@ Hooks.once("init", () => {
   const partials = {};
   for ( const name of [
     "action-filters", "item-controls", "item-description", "item-name", "item-row", "item-uses",
-    "spell-header", "spell-row", "trait-row"
+    "spell-header", "spell-row", "trait-row", "container-contents"
   ] ) partials[`dndbcs.${name}`] = `${TEMPLATE_PATH}/parts/${name}.hbs`;
   for ( const tab of ["actions", "inventory", "features", "spellbook", "effects", "biography"] ) {
     partials[`dndbcs.tab-${tab}`] = `${TEMPLATE_PATH}/tabs/${tab}.hbs`;

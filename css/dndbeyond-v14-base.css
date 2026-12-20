@@ -1395,3 +1395,24 @@
 .dndbcs.sheet .sheet-header .ddbCharacterName input {
   flex: 1;
 }
+
+/* Containers on the Inventory tab: a caret to fold them, and their contents indented below. */
+.dndbcs.sheet .inventory-list .dndbcs-container-toggle {
+  flex: 0 0 14px;
+  align-self: center;
+  text-align: center;
+  color: #c53131;
+}
+.dndbcs.sheet .inventory-list .dndbcs-container-count {
+  margin-left: 4px;
+  color: #7a7971;
+  font-weight: normal;
+}
+.dndbcs.sheet .inventory-list li.item.dndbcs-contained {
+  padding-left: calc(var(--dndbcs-depth, 1) * 22px);
+  background: rgba(197, 49, 49, 0.04);
+}
+.dndbcs.sheet .inventory-list li.item.dndbcs-contained .item-name {
+  border-left: 2px solid rgba(197, 49, 49, 0.35);
+  padding-left: 6px;
+}

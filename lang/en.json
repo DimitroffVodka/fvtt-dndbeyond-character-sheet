@@ -53,6 +53,9 @@
     "AttacksPerAction": "Attacks per Action",
     "ActionsInCombat": "Actions in Combat",
     "MeleeWeapon": "Melee Weapon",
-    "RangedWeapon": "Ranged Weapon"
+    "RangedWeapon": "Ranged Weapon",
+    "ContainerOpen": "Show contents",
+    "ContainerClose": "Hide contents",
+    "ContainerView": "Open container"
   }
 }

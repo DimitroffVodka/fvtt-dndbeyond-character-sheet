@@ -1,11 +1,21 @@
 {{!-- Item image (click to use) and name (click to show the description). --}}
 <div class="item-name flexrow rollable">
+    {{#if row.isContainer}}
+    <a class="dndbcs-container-toggle" data-action="dndbcsToggleContainer"
+       data-tooltip="{{#if row.isOpen}}DNDBCS.ContainerClose{{else}}DNDBCS.ContainerOpen{{/if}}">
+        <i class="fas {{#if row.isOpen}}fa-caret-down{{else}}fa-caret-right{{/if}}" inert></i>
+    </a>
+    <div class="item-image item-action" data-action="view" style="background-image: url('{{row.img}}')"
+         data-tooltip="DNDBCS.ContainerView"></div>
+    {{else}}
     <div class="item-image item-action" data-action="use" style="background-image: url('{{row.img}}')"
          data-tooltip="DNDBCS.ItemUse"></div>
+    {{/if}}
     <h4 class="item-action" data-action="toggleExpand">
         <i class="dndbcs-expand-icon fas {{#if row.isExpanded}}fa-compress{{else}}fa-expand{{/if}}" inert></i>
         {{row.name~}}
         {{~#if row.isStack}} ({{row.quantity}}){{/if}}
+        {{#if row.isContainer}}<span class="dndbcs-container-count">({{row.contents.length}})</span>{{/if}}
         {{#if (eq row.attunement "required")}}<i class="fas fa-sun attunement-required" data-tooltip="DND5E.AttunementRequired"></i>{{/if}}
         {{#if (eq row.attunement "attuned")}}<i class="fas fa-sun attuned" data-tooltip="DND5E.AttunementAttuned"></i>{{/if}}
         {{#if row.concentration}}<img class="dndbcs-spell-tag" src="modules/dndbeyond-character-sheet/images/concentration.png" data-tooltip="DND5E.Concentration" alt="" />{{/if}}

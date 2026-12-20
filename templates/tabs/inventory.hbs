@@ -40,6 +40,7 @@
         <ol class="item-list">
             {{#each section.rows as |row|}}
             {{> "dndbcs.item-row" row=row physical=true usage=true}}
+            {{> "dndbcs.container-contents" row=row}}
             {{/each}}
         </ol>
         {{/each}}

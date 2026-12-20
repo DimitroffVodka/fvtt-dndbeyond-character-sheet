@@ -1,0 +1,7 @@
+{{!-- The items inside a container, listed under its row and indented. --}}
+{{#if row.isOpen}}
+{{#each row.contents as |child|}}
+{{> "dndbcs.item-row" row=child physical=true usage=true contained=true}}
+{{> "dndbcs.container-contents" row=child}}
+{{/each}}
+{{/if}}

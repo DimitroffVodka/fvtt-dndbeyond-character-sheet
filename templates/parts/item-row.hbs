@@ -1,5 +1,6 @@
 {{!-- One inventory or feature row. Columns depend on the section. --}}
-<li class="item flexrow collapsible {{#unless row.isExpanded}}collapsed{{/unless}} {{#if row.uses.isOnCooldown}}depleted{{/if}}"
+<li class="item flexrow collapsible {{#unless row.isExpanded}}collapsed{{/unless}} {{#if row.uses.isOnCooldown}}depleted{{/if}} {{#if contained}}dndbcs-contained{{/if}} {{#if row.isContainer}}dndbcs-container{{/if}}"
+    {{#if row.depth}}style="--dndbcs-depth: {{row.depth}}"{{/if}}
     data-item-id="{{row.id}}" data-uuid="{{row.uuid}}" data-activation="{{row.filterTypes}}">
     {{> "dndbcs.item-name" row=row}}
 
