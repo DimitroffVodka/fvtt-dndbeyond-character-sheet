@@ -1130,11 +1130,28 @@
 }
 
 .dndbcs.sheet.actor.character h1,
+.dndbcs.sheet.actor.character h3,
 .dndbcs.sheet.actor.character h4 {
   font-family: Roboto, sans-serif;
   color: inherit;
   border: none;
   margin: 0;
+}
+
+/* Foundry v14 makes headings much larger than v11 did. */
+.dndbcs.sheet.actor.character h1 {
+  font-size: 2em;
+  line-height: normal;
+}
+
+.dndbcs.sheet.actor.character h3 {
+  font-size: 1.17em;
+  line-height: normal;
+}
+
+.dndbcs.sheet.actor.character h4 {
+  font-size: 1em;
+  line-height: normal;
 }
 
 .dndbcs.sheet.actor.character ul {
@@ -1248,4 +1265,41 @@
 
 .dndbcs.sheet.actor.character .dndbcs-biography prose-mirror {
   height: 100%;
+}
+
+/* Keep "SR [x] LR [x]" on one line under each resource. */
+.dndbcs.sheet.actor.character .resource footer label.checkbox {
+  display: inline;
+}
+
+/* Only the active tab is visible (Foundry v11 did this globally). */
+.dndbcs.sheet.actor.character .dndbcs-tab-body > .tab:not(.active) {
+  display: none;
+}
+
+/* Experience bar and "current / next level" line under the name. */
+.dndbcs.sheet.actor.character .sheet-header .xpbar {
+  height: 6px;
+  background: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.dndbcs.sheet.actor.character .sheet-header .xpbar .bar {
+  display: block;
+  height: 100%;
+  border: none;
+}
+
+.dndbcs.sheet.actor.character .sheet-header .experience {
+  align-items: center;
+  justify-content: center;
+}
+
+.dndbcs.sheet.actor.character .sheet-header .experience input[type="text"] {
+  flex: 0 0 70px;
+  width: 70px;
+}
+
+.dndbcs.sheet.actor.character .sheet-header .experience > span {
+  flex: 0 0 auto;
 }

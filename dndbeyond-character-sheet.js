@@ -251,7 +251,7 @@ function defineSheetClass() {
       const origins = rowsFor(items.filter(i => ["race", "background", "subclass"].includes(i.type))).sort(sortByName);
       const feats = rowsFor(items.filter(i => i.type === "feat")).sort((a, b) => a.item.sort - b.item.sort);
       const features = [
-        { id: "classes", label: "DND5E.ClassPl", isClass: true, rows: classes },
+        { id: "classes", label: "TYPES.Item.classPl", isClass: true, rows: classes },
         { id: "active", label: "DND5E.FeatureActive", hasActions: true, rows: feats.filter(r => r.activationTypes.length) },
         { id: "passive", label: "DND5E.FeaturePassive", rows: feats.filter(r => !r.activationTypes.length) },
         { id: "origin", label: "DNDBCS.Origin", rows: origins }

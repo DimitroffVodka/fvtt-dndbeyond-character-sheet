@@ -12,6 +12,21 @@
     "Proficiencies": "Proficiencies",
     "Origin": "Species & Background",
     "Search": "Search",
-    "Currency": "Manage"
+    "Currency": "Manage",
+    "AbilityCheck": "Ability Check",
+    "ArmorConfig": "Configure Armor Class",
+    "ConImm": "Condition Immunities",
+    "DamImm": "Damage Immunities",
+    "DamRes": "Damage Resistances",
+    "DamVuln": "Damage Vulnerabilities",
+    "EffectDelete": "Delete Effect",
+    "EffectEdit": "Edit Effect",
+    "EffectEnable": "Enable Effect",
+    "EffectDisable": "Disable Effect",
+    "ItemUse": "Use",
+    "Species": "Species",
+    "ArmorProf": "Armor Proficiencies",
+    "ToolProf": "Tool Proficiencies",
+    "WeaponProf": "Weapon Proficiencies"
   }
 }

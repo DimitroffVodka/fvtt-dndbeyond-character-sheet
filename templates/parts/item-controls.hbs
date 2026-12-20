@@ -3,7 +3,7 @@
 <div class="item-controls">
     {{#if equip}}{{#if row.canEquip}}
     <a class="item-control item-action item-toggle {{#if row.equipped}}active{{/if}}" data-action="equip"
-       data-tooltip="{{#if row.equipped}}DND5E.Unequip{{else}}DND5E.Equip{{/if}}"><i class="fas fa-shield-alt"></i></a>
+       data-tooltip="{{#if row.equipped}}DND5E.ContextMenuActionUnequip{{else}}DND5E.ContextMenuActionEquip{{/if}}"><i class="fas fa-shield-alt"></i></a>
     {{/if}}{{/if}}
     {{#if prepare}}{{#if row.preparation.applicable}}
     <a class="item-control item-action item-toggle {{row.preparation.cls}}" data-action="prepare"

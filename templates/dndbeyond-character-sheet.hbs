@@ -33,7 +33,7 @@
                     {{/if}}
                     <div class="summary flexrow">
                         <span data-tooltip="{{dndbcs.classLabel}}">{{localize "DND5E.Level"}} {{system.details.level}}</span>
-                        <span class="summary-item" data-tooltip="{{localize 'DND5E.Species'}}">{{dndbcs.species}}</span>
+                        <span class="summary-item" data-tooltip="{{localize 'DNDBCS.Species'}}">{{dndbcs.species}}</span>
                         <span class="summary-item" data-tooltip="{{localize 'DND5E.Background'}}">{{dndbcs.background}}</span>
                         <input type="text" name="system.details.alignment" value="{{source.details.alignment}}"
                                placeholder="{{localize 'DND5E.Alignment'}}" />
@@ -80,7 +80,7 @@
                         <li class="attribute armorclass">
                             <h4 class="attribute-name box-title">
                                 <a class="config-button" data-action="showConfiguration" data-config="armorClass"
-                                   data-tooltip="DND5E.ArmorConfig">{{localize "DND5E.AC"}}</a>
+                                   data-tooltip="DNDBCS.ArmorConfig">{{localize "DND5E.AC"}}</a>
                             </h4>
                             <div class="attribute-value" data-attribution="attributes.ac"
                                  data-attribution-caption="DND5E.ArmorClass" data-tooltip-direction="DOWN">
@@ -114,7 +114,7 @@
                             <div class="ability-box">
                                 <div class="ability-mod">
                                     <h4 class="ability-name ability-mod box-title rollable" data-action="roll"
-                                        data-type="ability" data-tooltip="DND5E.AbilityCheck">
+                                        data-type="ability" data-tooltip="DNDBCS.AbilityCheck">
                                         {{numberFormat ability.mod decimals=0 sign=true}}
                                     </h4>
                                 </div>
@@ -170,10 +170,10 @@
                         <li class="ability health defenses">
                             <h4 class="box-title">{{localize "DNDBCS.Defenses"}}</h4>
                             <div class="ability-box">
-                                {{> "dndbcs.trait-row" key="dv" icon="fas fa-bolt" label="DND5E.DamVuln" values=traits.dv}}
-                                {{> "dndbcs.trait-row" key="dr" icon="fas fa-shield-alt" label="DND5E.DamRes" values=traits.dr}}
-                                {{> "dndbcs.trait-row" key="di" icon="fas fa-syringe" label="DND5E.DamImm" values=traits.di}}
-                                {{> "dndbcs.trait-row" key="ci" icon="fas fa-prescription" label="DND5E.ConImm" values=traits.ci}}
+                                {{> "dndbcs.trait-row" key="dv" icon="fas fa-bolt" label="DNDBCS.DamVuln" values=traits.dv}}
+                                {{> "dndbcs.trait-row" key="dr" icon="fas fa-shield-alt" label="DNDBCS.DamRes" values=traits.dr}}
+                                {{> "dndbcs.trait-row" key="di" icon="fas fa-syringe" label="DNDBCS.DamImm" values=traits.di}}
+                                {{> "dndbcs.trait-row" key="ci" icon="fas fa-prescription" label="DNDBCS.ConImm" values=traits.ci}}
                             </div>
                         </li>
 
@@ -292,11 +292,11 @@
                             <h4 class="box-title">{{localize "DNDBCS.Proficiencies"}}</h4>
                             <div class="proficiencies-box">
                                 {{> "dndbcs.trait-row" key="languages" icon="fas fa-globe" label="DND5E.Languages" values=traits.languages}}
-                                {{> "dndbcs.trait-row" key="weapon" icon="fas fa-khanda" label="DND5E.TraitWeaponProf" values=traits.weapon}}
-                                {{> "dndbcs.trait-row" key="armor" icon="fas fa-shield-alt" label="DND5E.TraitArmorProf" values=traits.armor}}
+                                {{> "dndbcs.trait-row" key="weapon" icon="fas fa-khanda" label="DNDBCS.WeaponProf" values=traits.weapon}}
+                                {{> "dndbcs.trait-row" key="armor" icon="fas fa-shield-alt" label="DNDBCS.ArmorProf" values=traits.armor}}
                                 <div class="form-group">
                                     <a class="trait-selector" data-action="showConfiguration" data-trait="tool"
-                                       data-tooltip="DND5E.TraitToolProf"><i class="fas fa-tools"></i></a>
+                                       data-tooltip="DNDBCS.ToolProf"><i class="fas fa-tools"></i></a>
                                     <ul class="traits-list">
                                         {{#each tools as |tool|}}
                                         <li class="tag tool proficiency-row" data-key="{{tool.key}}">
