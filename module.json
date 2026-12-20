@@ -30,7 +30,7 @@
         "compatibility": {
           "minimum": "6.0.0",
           "verified": "6.1.2",
-          "maximum": "6"
+          "maximum": "6.9.9"
         }
       }
     ]
