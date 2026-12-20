@@ -1,0 +1,374 @@
+<div class="dndbcs-sheet flexcol">
+
+    {{!-- ================================================================== --}}
+    {{!-- Header                                                             --}}
+    {{!-- ================================================================== --}}
+    <div class="flex-body sheet-header">
+
+        <div class="flex-row flex-profileimg">
+            <img class="profile" src="{{portrait.src}}" alt="{{actor.name}}" data-tooltip="{{actor.name}}"
+                 data-action="{{portrait.action}}" data-edit="{{portrait.path}}" data-type="{{portrait.type}}" />
+        </div>
+
+        <div class="flex-column">
+
+            <div class="flex-row">
+                <div class="flex-column" style="overflow: hidden;">
+                    <div class="flexrow">
+                        <h1 class="charname">
+                            <input name="name" type="text" value="{{actor.name}}"
+                                   placeholder="{{localize 'DND5E.Name'}}" />
+                        </h1>
+                    </div>
+                    {{#if showExperience}}
+                    <div class="xpbar">
+                        <span class="bar" style="width: {{system.details.xp.pct}}%"></span>
+                    </div>
+                    <div class="experience flexrow">
+                        <input name="system.details.xp.value" type="text" inputmode="numeric"
+                               value="{{source.details.xp.value}}" placeholder="0" />
+                        <span class="sep">/</span>
+                        <span class="max">{{system.details.xp.max}} XP</span>
+                    </div>
+                    {{/if}}
+                    <div class="summary flexrow">
+                        <span data-tooltip="{{dndbcs.classLabel}}">{{localize "DND5E.Level"}} {{system.details.level}}</span>
+                        <span class="summary-item" data-tooltip="{{localize 'DND5E.Species'}}">{{dndbcs.species}}</span>
+                        <span class="summary-item" data-tooltip="{{localize 'DND5E.Background'}}">{{dndbcs.background}}</span>
+                        <input type="text" name="system.details.alignment" value="{{source.details.alignment}}"
+                               placeholder="{{localize 'DND5E.Alignment'}}" />
+                        <select class="actor-size" name="system.traits.size">
+                            {{selectOptions config.actorSizes selected=source.traits.size labelAttr="label"}}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex-row summary-attributes">
+                    <ul class="attributes flexrow">
+                        <li class="attribute proficiency">
+                            <h4 class="attribute-name box-title">{{localize "DND5E.Proficiency"}}</h4>
+                            <div class="attribute-value">
+                                {{numberFormat system.attributes.prof decimals=0 sign=true}}
+                            </div>
+                        </li>
+                        <li class="attribute inspiration">
+                            <h4 class="attribute-name box-title">{{localize "DND5E.Inspiration"}}</h4>
+                            <div class="attribute-value">
+                                <input type="checkbox" name="system.attributes.inspiration"
+                                       id="{{actor.uuid}}-inspiration" class="css-checkbox-insp"
+                                       {{checked system.attributes.inspiration}} />
+                                <label for="{{actor.uuid}}-inspiration" class="css-label-insp"></label>
+                            </div>
+                        </li>
+                        <li class="attribute speed">
+                            <h4 class="form-group attribute-name box-title">
+                                <a class="config-button" data-action="showConfiguration" data-config="movement"
+                                   data-tooltip="DND5E.MOVEMENT.Action.Configure">{{localize "DND5E.Speed"}}</a>
+                            </h4>
+                            <div class="attribute-value" data-tooltip="{{dndbcs.speed.label}}">
+                                {{dndbcs.speed.value}} {{system.attributes.movement.units}}
+                            </div>
+                        </li>
+                        <li class="attribute initiative">
+                            <h4 class="attribute-name box-title rollable" data-action="roll" data-type="initiative">
+                                {{localize "DND5E.Initiative"}}
+                            </h4>
+                            <div class="attribute-value">
+                                {{numberFormat system.attributes.init.total decimals=0 sign=true}}
+                            </div>
+                        </li>
+                        <li class="attribute armorclass">
+                            <h4 class="attribute-name box-title">
+                                <a class="config-button" data-action="showConfiguration" data-config="armorClass"
+                                   data-tooltip="DND5E.ArmorConfig">{{localize "DND5E.AC"}}</a>
+                            </h4>
+                            <div class="attribute-value" data-attribution="attributes.ac"
+                                 data-attribution-caption="DND5E.ArmorClass" data-tooltip-direction="DOWN">
+                                <span>{{system.attributes.ac.value}}</span>
+                            </div>
+                        </li>
+                        {{#if showRests}}
+                        <li class="attribute rest">
+                            <h4 class="attribute-name box-title">{{localize "DNDBCS.Rest"}}</h4>
+                            <a class="rest short-rest" data-action="rest" data-type="short">
+                                <i class="fas fa-fire"></i> {{localize "DNDBCS.RestShort"}}
+                            </a>
+                            <a class="rest long-rest" data-action="rest" data-type="long">
+                                <i class="fas fa-moon"></i> {{localize "DNDBCS.RestLong"}}
+                            </a>
+                        </li>
+                        {{/if}}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex-row" style="margin-top: 0px;">
+                <div class="abilities flexrow">
+
+                    {{!-- Ability Scores --}}
+                    <ul class="ability-scores flexrow">
+                        {{#each dndbcs.abilities as |ability|}}
+                        <li class="ability {{#if ability.proficient}}proficient{{/if}}" data-ability="{{ability.key}}">
+                            <h4><a class="config-button" data-action="showConfiguration" data-config="ability"
+                                   data-tooltip="DND5E.AbilityConfigure">{{ability.label}}</a></h4>
+                            <div class="ability-box">
+                                <div class="ability-mod">
+                                    <h4 class="ability-name ability-mod box-title rollable" data-action="roll"
+                                        data-type="ability" data-tooltip="DND5E.AbilityCheck">
+                                        {{numberFormat ability.mod decimals=0 sign=true}}
+                                    </h4>
+                                </div>
+                                <footer class="ability-footer">
+                                    <input class="ability-score" name="system.abilities.{{ability.key}}.value"
+                                           type="text" inputmode="numeric" value="{{ability.source.value}}"
+                                           placeholder="10" />
+                                </footer>
+                            </div>
+                        </li>
+                        {{/each}}
+
+                        <li class="ability health">
+                            <h4 class="box-title">
+                                <a class="config-button" data-action="showConfiguration" data-config="hitPoints"
+                                   data-tooltip="DND5E.HitPointsConfig">{{localize "DND5E.HitPoints"}}</a>
+                            </h4>
+                            <div class="ability-box">
+                                <div class="ability-value multiple">
+                                    <input name="system.attributes.hp.value" type="text" inputmode="numeric"
+                                           value="{{system.attributes.hp.value}}" placeholder="10" />
+                                    <span class="sep"> / </span>
+                                    <span class="hp-max" style="font-weight: bold;">{{system.attributes.hp.max}}</span>
+                                </div>
+                                <footer class="ability-footer">
+                                    <input style="font-size: 13px;" name="system.attributes.hp.temp" type="text"
+                                           inputmode="numeric" class="temphp" placeholder="+TMP"
+                                           value="{{#if system.attributes.hp.temp}}{{system.attributes.hp.temp}}{{/if}}" />
+                                    <span class="sep"> / </span>
+                                    <input style="font-size: 13px;" name="system.attributes.hp.tempmax" type="text"
+                                           inputmode="numeric" class="tempmaxhp" placeholder="+MAX"
+                                           value="{{#if system.attributes.hp.tempmax}}{{system.attributes.hp.tempmax}}{{/if}}" />
+                                </footer>
+                            </div>
+                        </li>
+
+                        <li class="ability health">
+                            <h4 class="box-title">
+                                <a class="config-button" data-action="showConfiguration" data-config="hitDice"
+                                   data-tooltip="DND5E.HitDiceConfig">{{localize "DND5E.HitDice"}}</a>
+                            </h4>
+                            <div class="ability-box">
+                                <label class="hit-dice">{{dndbcs.hitDice.value}} / {{dndbcs.hitDice.max}}</label>
+                                <footer class="ability-footer exhaustion">
+                                    {{localize "DND5E.Exhaustion"}}
+                                    <input type="text" inputmode="numeric" name="system.attributes.exhaustion"
+                                           placeholder="0" value="{{system.attributes.exhaustion}}"
+                                           style="width: 20px;" />
+                                </footer>
+                            </div>
+                        </li>
+
+                        <li class="ability health defenses">
+                            <h4 class="box-title">{{localize "DNDBCS.Defenses"}}</h4>
+                            <div class="ability-box">
+                                {{> "dndbcs.trait-row" key="dv" icon="fas fa-bolt" label="DND5E.DamVuln" values=traits.dv}}
+                                {{> "dndbcs.trait-row" key="dr" icon="fas fa-shield-alt" label="DND5E.DamRes" values=traits.dr}}
+                                {{> "dndbcs.trait-row" key="di" icon="fas fa-syringe" label="DND5E.DamImm" values=traits.di}}
+                                {{> "dndbcs.trait-row" key="ci" icon="fas fa-prescription" label="DND5E.ConImm" values=traits.ci}}
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+
+            <div class="flex-row secondheaderrow">
+                <div class="flex-column col2">
+
+                    <div class="savingthrows">
+                        <h4 class="box-title">{{localize "DND5E.ClassSaves"}}</h4>
+                        <ul class="skills-list">
+                            {{#each dndbcs.abilities as |ability|}}
+                            <li class="skill flexrow ability {{#if ability.proficient}}proficient{{/if}}"
+                                data-ability="{{ability.key}}">
+                                <a class="proficiency-toggle ability-proficiency" data-action="dndbcsCycleProficiency"
+                                   data-property="system.abilities.{{ability.key}}.proficient"
+                                   data-tooltip="{{ability.hover}}">
+                                    {{#if ability.proficient}}<i class="fas fa-check"></i>{{else}}<i class="far fa-circle"></i>{{/if}}
+                                </a>
+                                <h4 class="ability-name ability-mod box-title rollable saving-throw" data-action="roll"
+                                    data-type="ability">
+                                    <span class="ability-save" data-tooltip="DND5E.ActionSave">{{ability.label}}</span>
+                                </h4>
+                                <span class="skill-mod ability-save">
+                                    {{numberFormat ability.save.value decimals=0 sign=true}}
+                                </span>
+                            </li>
+                            {{/each}}
+                        </ul>
+                    </div>
+
+                    <div class="savingthrows">
+                        <h4 class="box-title death-save rollable" data-action="roll" data-type="deathSave">
+                            {{localize "DND5E.DeathSave"}}
+                        </h4>
+                        <ul class="skills-list">
+                            <li class="skill flexrow ability">
+                                <i class="fas fa-check proficiency-toggle ability-proficiency"></i>
+                                <h4 class="skill-name ability-name">{{localize "DND5E.DeathSaveSuccesses"}}</h4>
+                                <span class="skill-mod ability-save">
+                                    <input type="text" inputmode="numeric" class="skill-mod ability-save"
+                                           name="system.attributes.death.success" placeholder="0"
+                                           value="{{system.attributes.death.success}}" />
+                                </span>
+                            </li>
+                            <li class="skill flexrow ability">
+                                <i class="fas fa-times proficiency-toggle ability-proficiency"></i>
+                                <h4 class="skill-name ability-name">{{localize "DND5E.DeathSaveFailures"}}</h4>
+                                <span class="skill-mod ability-save">
+                                    <input type="text" inputmode="numeric" name="system.attributes.death.failure"
+                                           placeholder="0" value="{{system.attributes.death.failure}}" />
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="flex-column col3">
+                    <ul class="ability-scores flexrow">
+                        {{#each dndbcs.resources as |res|}}
+                        <li class="ability health resource">
+                            <h4 class="box-title">
+                                <input name="system.resources.{{res.key}}.label" type="text"
+                                       value="{{res.label}}" placeholder="{{res.placeholder}}" />
+                            </h4>
+                            <div class="ability-box">
+                                <div class="ability-value multiple">
+                                    <input name="system.resources.{{res.key}}.value" type="text" inputmode="numeric"
+                                           value="{{res.value}}" placeholder="0" />
+                                    <span class="sep"> / </span>
+                                    <input name="system.resources.{{res.key}}.max" type="text"
+                                           value="{{res.max}}" placeholder="0" />
+                                </div>
+                                <footer class="ability-footer">
+                                    <label class="checkbox">SR </label>
+                                    <input type="checkbox" name="system.resources.{{res.key}}.sr"
+                                           id="{{@root.actor.uuid}}-{{res.key}}-sr" class="css-checkbox"
+                                           {{checked res.sr}} />
+                                    <label for="{{@root.actor.uuid}}-{{res.key}}-sr" class="css-label"></label>
+                                    <label class="checkbox">LR </label>
+                                    <input type="checkbox" name="system.resources.{{res.key}}.lr"
+                                           id="{{@root.actor.uuid}}-{{res.key}}-lr" class="css-checkbox"
+                                           {{checked res.lr}} />
+                                    <label for="{{@root.actor.uuid}}-{{res.key}}-lr" class="css-label"></label>
+                                </footer>
+                            </div>
+                        </li>
+                        {{/each}}
+                    </ul>
+
+                    <div class="sensestraits">
+                        <h4 class="box-title">{{localize "DNDBCS.SensesTraits"}}</h4>
+                        <div class="skills-list">
+                            <div class="form-group">
+                                <a class="config-button" data-action="showConfiguration" data-config="senses"
+                                   data-tooltip="DND5E.SensesConfig">
+                                    <i class="fas fa-eye" style="color: #c53131; float: left;"></i>
+                                </a>
+                                <ul class="traits-list">
+                                    {{#each senses as |sense|}}
+                                    <li class="tag">{{sense.label}}{{#if sense.value}} {{sense.value}} {{@root.system.attributes.senses.units}}{{/if}}</li>
+                                    {{/each}}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-column col4">
+                    <ul class="ability-scores flexrow">
+                        <li class="ability health defenses">
+                            <h4 class="box-title">{{localize "DNDBCS.Proficiencies"}}</h4>
+                            <div class="proficiencies-box">
+                                {{> "dndbcs.trait-row" key="languages" icon="fas fa-globe" label="DND5E.Languages" values=traits.languages}}
+                                {{> "dndbcs.trait-row" key="weapon" icon="fas fa-khanda" label="DND5E.TraitWeaponProf" values=traits.weapon}}
+                                {{> "dndbcs.trait-row" key="armor" icon="fas fa-shield-alt" label="DND5E.TraitArmorProf" values=traits.armor}}
+                                <div class="form-group">
+                                    <a class="trait-selector" data-action="showConfiguration" data-trait="tool"
+                                       data-tooltip="DND5E.TraitToolProf"><i class="fas fa-tools"></i></a>
+                                    <ul class="traits-list">
+                                        {{#each tools as |tool|}}
+                                        <li class="tag tool proficiency-row" data-key="{{tool.key}}">
+                                            <span class="rollable" data-action="roll" data-type="tool">{{tool.label}}</span>
+                                        </li>
+                                        {{/each}}
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {{!-- ================================================================== --}}
+    {{!-- Body: skills on the left, tabs on the right                         --}}
+    {{!-- ================================================================== --}}
+    <div class="flex-body sheet-body">
+
+        <div class="flex-column col1">
+            <div class="skills">
+                <h4 class="box-title">
+                    <a class="config-button" data-action="showConfiguration" data-config="skills">{{localize "DND5E.Skills"}}</a>
+                </h4>
+                <ul class="skills-list">
+                    {{#each skills as |skill|}}
+                    <li class="skill proficiency-row flexrow {{#if skill.source.value}}proficient{{/if}}"
+                        data-key="{{skill.key}}">
+                        <a class="proficiency-toggle skill-proficiency" data-action="dndbcsCycleProficiency"
+                           data-property="system.skills.{{skill.key}}.value" data-tooltip="{{skill.hover}}">
+                            <i class="{{dndbcsProficiencyIcon skill.source.value}}"></i>
+                        </a>
+                        <h4 class="skill-name rollable" data-action="roll" data-type="skill">{{skill.label}}</h4>
+                        <a class="config-button" data-action="showConfiguration" data-config="skill"
+                           data-tooltip="DND5E.SkillConfigure"><span class="skill-ability">{{skill.abbreviation}}</span></a>
+                        <span class="skill-mod">{{numberFormat skill.total decimals=0 sign=true}}</span>
+                        <span class="skill-passive">({{skill.passive}})</span>
+                    </li>
+                    {{/each}}
+                </ul>
+            </div>
+        </div>
+
+        <div class="flex-column col5">
+            <div class="ability-box">
+
+                {{!-- Sheet Navigation --}}
+                <nav class="sheet-navigation tabs" data-group="primary">
+                    {{#each tabs as |tab|}}
+                    <a class="item {{tab.cssClass}}" data-action="tab" data-group="primary" data-tab="{{tab.id}}">
+                        {{localize tab.label}}
+                    </a>
+                    {{/each}}
+                </nav>
+
+                {{!-- Sheet Body --}}
+                <section class="sheet-body dndbcs-tab-body">
+                    {{#each tabs as |tab|}}
+                    <div class="tab {{tab.id}} flexcol {{tab.cssClass}}" data-group="primary" data-tab="{{tab.id}}">
+                        <p class="dndbcs-placeholder">{{localize "DNDBCS.TabPending"}}</p>
+                    </div>
+                    {{/each}}
+                </section>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

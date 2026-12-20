@@ -1,0 +1,9 @@
+<div class="form-group">
+    <a class="trait-selector" data-action="showConfiguration" data-trait="{{key}}"
+       data-tooltip="{{localize label}}"><i class="{{icon}}"></i></a>
+    <ul class="traits-list">
+        {{#each values as |value|}}
+        <li class="tag">{{value.label}}</li>
+        {{/each}}
+    </ul>
+</div>

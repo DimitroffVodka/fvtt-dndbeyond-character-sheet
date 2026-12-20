@@ -1,0 +1,15 @@
+{
+  "DNDBCS": {
+    "SheetLabel": "D&D Beyond Character Sheet",
+    "Tabs": {
+      "Actions": "Actions"
+    },
+    "Rest": "Rest",
+    "RestShort": "Short",
+    "RestLong": "Long",
+    "Defenses": "Vulnerabilities, Resistances, Immunities",
+    "SensesTraits": "Senses",
+    "Proficiencies": "Proficiencies",
+    "TabPending": "This tab is being updated for Foundry v14."
+  }
+}
