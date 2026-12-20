@@ -1,6 +1,10 @@
 <dnd5e-inventory class="dndbcs-list" data-list="spellbook">
     <div class="inventory-filters spellbook-filters">
-        {{> "dndbcs.action-filters" list="spellbook"}}
+        <ul class="filter-list flexrow" data-filter="spellbook">
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="action">{{localize "DND5E.Action"}}</li>
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="bonus">{{localize "DND5E.BonusAction"}}</li>
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="reaction">{{localize "DND5E.Reaction"}}</li>
+        </ul>
         <ul class="filter-list flexrow filter-spellbook" data-filter="spellbook">
             <li class="filter-item" data-action="dndbcsFilter" data-filter="concentration">
                 <img src="modules/dndbeyond-character-sheet/images/concentration.png" alt="" />

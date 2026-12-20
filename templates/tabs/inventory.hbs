@@ -1,6 +1,14 @@
 <dnd5e-inventory class="dndbcs-list" data-list="inventory">
     <div class="inventory-filters">
-        {{> "dndbcs.action-filters" list="inventory" search=true}}
+        <ul class="filter-list flexrow" data-filter="inventory">
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="action">{{localize "DND5E.Action"}}</li>
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="bonus">{{localize "DND5E.BonusAction"}}</li>
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="reaction">{{localize "DND5E.Reaction"}}</li>
+            <li class="filter-search">
+                <input class="filter-item dndbcs-search" type="text" data-list="inventory"
+                       placeholder="{{localize 'DNDBCS.Search'}}" />
+            </li>
+        </ul>
         <ol class="currency flexrow">
             {{#each dndbcs.currency as |c|}}
             <label class="denomination {{c.key}}" data-tooltip="{{c.label}}"></label>
