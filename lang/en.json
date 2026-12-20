@@ -27,6 +27,32 @@
     "Species": "Species",
     "ArmorProf": "Armor Proficiencies",
     "ToolProf": "Tool Proficiencies",
-    "WeaponProf": "Weapon Proficiencies"
+    "WeaponProf": "Weapon Proficiencies",
+    "ActionFilter": {
+      "all": "All",
+      "attack": "Attack",
+      "action": "Action",
+      "bonus": "Bonus Action",
+      "reaction": "Reaction",
+      "other": "Other",
+      "limited": "Limited Use"
+    },
+    "ActionSection": {
+      "action": "Actions",
+      "bonus": "Bonus Actions",
+      "reaction": "Reactions",
+      "other": "Other"
+    },
+    "Col": {
+      "Attack": "Attack",
+      "Range": "Range",
+      "HitDC": "Hit / DC",
+      "Damage": "Damage",
+      "Notes": "Notes"
+    },
+    "AttacksPerAction": "Attacks per Action",
+    "ActionsInCombat": "Actions in Combat",
+    "MeleeWeapon": "Melee Weapon",
+    "RangedWeapon": "Ranged Weapon"
   }
 }

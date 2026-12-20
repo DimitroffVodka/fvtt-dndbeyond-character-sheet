@@ -1,44 +1,115 @@
-<dnd5e-inventory class="dndbcs-list" data-list="actions">
-    {{> "dndbcs.action-filters" list="actions"}}
-    <ol class="items-list inventory-list">
+{{!-- Actions tab, laid out like D&D Beyond's: Actions, Bonus Actions, Reactions and Other. --}}
+<div class="dndbcs-actions" data-filter="all">
+    <ul class="dndb-filters">
+        <li class="dndb-filter" data-action="dndbcsActionFilter" data-filter="all">{{localize "DNDBCS.ActionFilter.all"}}</li>
+        <li class="dndb-filter" data-action="dndbcsActionFilter" data-filter="attack">{{localize "DNDBCS.ActionFilter.attack"}}</li>
+        <li class="dndb-filter" data-action="dndbcsActionFilter" data-filter="action">{{localize "DNDBCS.ActionFilter.action"}}</li>
+        <li class="dndb-filter" data-action="dndbcsActionFilter" data-filter="bonus">{{localize "DNDBCS.ActionFilter.bonus"}}</li>
+        <li class="dndb-filter" data-action="dndbcsActionFilter" data-filter="reaction">{{localize "DNDBCS.ActionFilter.reaction"}}</li>
+        <li class="dndb-filter" data-action="dndbcsActionFilter" data-filter="other">{{localize "DNDBCS.ActionFilter.other"}}</li>
+        <li class="dndb-filter" data-action="dndbcsActionFilter" data-filter="limited">{{localize "DNDBCS.ActionFilter.limited"}}</li>
+    </ul>
 
-        {{!-- Equipped items --}}
-        <li class="inventory-header flexrow">
-            <h3 class="item-name flexrow">{{localize "DND5E.Inventory"}}</h3>
-            <div class="item-detail item-weight">{{localize "DND5E.Weight"}}</div>
-            <div class="item-detail item-equipped">{{localize "DND5E.Equipped"}}</div>
-            <div class="item-detail item-uses">{{localize "DND5E.Charges"}}</div>
-            <div class="item-detail item-action">{{localize "DND5E.Usage"}}</div>
-            <div class="item-controls"></div>
-        </li>
-        <ol class="item-list">
-            {{#each dndbcs.lists.actions.inventory as |row|}}
-            {{> "dndbcs.item-row" row=row physical=true usage=true}}
+    {{#each dndbcs.actions.sections as |section|}}
+    <section class="dndb-section {{#unless section.attacks.length}}no-attacks{{/unless}}
+                    {{#unless section.hasLimited}}no-limited{{/unless}}
+                    {{#unless section.hasLimitedAttacks}}no-limited-attacks{{/unless}}"
+             data-section="{{section.id}}">
+        <header class="dndb-section-header">
+            <h3>{{localize section.label}}</h3>
+            {{#if (eq section.id "action")}}
+            <span class="dndb-attacks-per-action">{{localize "DNDBCS.AttacksPerAction"}}: {{@root.dndbcs.actions.attacksPerAction}}</span>
+            {{/if}}
+        </header>
+
+        {{!-- Attack table --}}
+        {{#if section.attacks.length}}
+        <div class="dndb-attack-table">
+            <div class="dndb-attack-head">
+                <span class="dndb-col-name">{{localize "DNDBCS.Col.Attack"}}</span>
+                <span class="dndb-col-range">{{localize "DNDBCS.Col.Range"}}</span>
+                <span class="dndb-col-hit">{{localize "DNDBCS.Col.HitDC"}}</span>
+                <span class="dndb-col-damage">{{localize "DNDBCS.Col.Damage"}}</span>
+                <span class="dndb-col-notes">{{localize "DNDBCS.Col.Notes"}}</span>
+            </div>
+            {{#each section.attacks as |row|}}
+            <div class="dndb-attack-row {{#if row.limited}}limited{{/if}}" data-item-id="{{row.itemId}}" data-activity-id="{{row.activityId}}">
+                <a class="dndb-attack-icon" data-action="dndbcsActivity" data-roll="use" data-tooltip="DNDBCS.ItemUse"
+                   style="background-image: url('{{row.img}}')"></a>
+                <div class="dndb-col-name">
+                    <a class="dndb-attack-name {{#if row.isSpell}}spell{{/if}}" data-action="dndbcsOpenItem">{{row.name}}</a>
+                    {{#if row.subtitle}}<span class="dndb-attack-subtitle">{{row.subtitle}}</span>{{/if}}
+                </div>
+                <div class="dndb-col-range">
+                    {{#if row.range.value}}
+                    <span class="dndb-range-value">{{row.range.value}}</span>
+                    {{#if row.range.long}}<span class="dndb-range-long">({{row.range.long}})</span>
+                    {{else}}<span class="dndb-range-unit">{{row.range.units}}</span>{{/if}}
+                    {{#if row.range.note}}<span class="dndb-range-note">{{row.range.note}}</span>{{/if}}
+                    {{else if row.range.text}}
+                    <span class="dndb-range-text">{{row.range.text}}</span>
+                    {{else}}
+                    <span class="dndb-range-value">--</span><span class="dndb-range-note">{{localize "DNDBCS.Col.Range"}}</span>
+                    {{/if}}
+                </div>
+                <div class="dndb-col-hit">
+                    {{#if (eq row.hit.type "attack")}}
+                    <a class="dndb-box dndb-hit" data-action="dndbcsActivity" data-roll="attack">{{row.hit.value}}</a>
+                    {{else if (eq row.hit.type "save")}}
+                    <a class="dndb-save" data-action="dndbcsActivity" data-roll="use">
+                        <span class="dndb-save-dc">{{row.hit.dc}}</span>
+                        <span class="dndb-save-ability">{{row.hit.ability}}</span>
+                    </a>
+                    {{else}}
+                    <span class="dndb-none">--</span>
+                    {{/if}}
+                </div>
+                <div class="dndb-col-damage">
+                    {{#if row.damage}}
+                    <a class="dndb-box dndb-damage" data-action="dndbcsActivity" data-roll="damage" data-tooltip="{{row.damage.label}}">
+                        {{row.damage.formula}}
+                        {{#if row.damage.icon}}<dnd5e-icon src="{{row.damage.icon}}" inert></dnd5e-icon>{{/if}}
+                    </a>
+                    {{/if}}
+                </div>
+                <div class="dndb-col-notes">{{row.notes}}</div>
+            </div>
             {{/each}}
-        </ol>
+        </div>
+        {{/if}}
 
-        {{!-- Active features --}}
-        <li class="inventory-header flexrow">
-            <h3 class="item-name flexrow">{{localize "DND5E.FeatureActive"}}</h3>
-            <div class="item-detail item-uses">{{localize "DND5E.Uses"}}</div>
-            <div class="item-detail item-action">{{localize "DND5E.Usage"}}</div>
-            <div class="item-controls"></div>
-        </li>
-        <ol class="item-list">
-            {{#each dndbcs.lists.actions.features as |row|}}
-            {{> "dndbcs.item-row" row=row usage=true}}
+        {{!-- The basic actions anyone can take --}}
+        <div class="dndb-combat">
+            <h4>{{localize "DNDBCS.ActionsInCombat"}}</h4>
+            <div class="dndb-combat-list">{{{section.combat}}}</div>
+        </div>
+
+        {{!-- Feature descriptions --}}
+        <div class="dndb-features">
+            {{#each section.features as |feature|}}
+            <div class="dndb-feature {{#if feature.limited}}limited{{/if}}" data-item-id="{{feature.itemId}}">
+                <div class="dndb-feature-heading">
+                    <a class="dndb-feature-name" data-action="dndbcsOpenItem">{{feature.name}}</a>
+                    {{#if feature.subtitle}}<span class="dndb-feature-subtitle">({{feature.subtitle}})</span>{{/if}}
+                    <a class="dndb-use-button" data-action="dndbcsActivity" data-roll="use">{{localize "DNDBCS.ItemUse"}}</a>
+                </div>
+                <div class="dndb-feature-description">{{{feature.description}}}</div>
+                {{#if feature.uses}}
+                <div class="dndb-feature-uses">
+                    {{#if feature.uses.pips}}
+                    {{#each feature.uses.pips as |pip|}}
+                    <a class="dndb-pip {{#if pip.spent}}spent{{/if}}" data-action="dndbcsUsePip" data-index="{{pip.index}}"></a>
+                    {{/each}}
+                    {{else}}
+                    <input type="text" inputmode="numeric" data-name="system.uses.value" value="{{feature.uses.value}}" />
+                    <span>{{feature.uses.max}}</span>
+                    {{/if}}
+                    {{#if feature.uses.recovery}}<span class="dndb-uses-recovery">/ {{feature.uses.recovery}}</span>{{/if}}
+                </div>
+                {{/if}}
+            </div>
             {{/each}}
-        </ol>
-
-        {{!-- Spells that are ready to cast --}}
-        {{#each dndbcs.lists.actions.spells as |section|}}
-        {{> "dndbcs.spell-header" section=section editable=false}}
-        <ol class="item-list">
-            {{#each section.rows as |row|}}
-            {{> "dndbcs.spell-row" row=row}}
-            {{/each}}
-        </ol>
-        {{/each}}
-
-    </ol>
-</dnd5e-inventory>
+        </div>
+    </section>
+    {{/each}}
+</div>

@@ -1338,3 +1338,57 @@
   height: auto;
   min-height: 100%;
 }
+
+/* Header fixes found with imported (D&D Beyond Importer) characters. */
+
+/* The skills column (220px) sits under the portrait column, so the portrait column must be
+   at least as wide, or the skills overlap the saving throws. */
+.dndbcs.sheet.actor.character .sheet-header .flex-profileimg {
+  flex: 0 0 220px;
+}
+.dndbcs.sheet.actor.character .sheet-header .flex-profileimg img.profile {
+  flex: 0 0 200px;
+  max-width: 200px;
+  height: 200px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Tool proficiencies are small tags like the others, not full-width rows. */
+.dndbcs.sheet .traits-list li.tag.tool.proficiency-row {
+  display: inline-block;
+  width: auto;
+}
+.dndbcs.sheet.actor.character .flex-column.col4 li.ability.health .proficiencies-box .form-group li.tag span {
+  float: none;
+  width: auto;
+  margin: 0;
+}
+
+/* D&D Beyond Importer puts its sync button in front of the character name. Keep it small. */
+.dndbcs.sheet .sheet-header .ddbCharacterName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dndbcs.sheet .sheet-header #ddbImporterButton {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #c53131;
+  border-radius: 3px;
+  background: #fff;
+  color: #c53131;
+  font-size: 18px;
+  line-height: 26px;
+}
+.dndbcs.sheet .sheet-header #ddbImporterButton i {
+  margin: 0;
+  width: auto;
+  height: auto;
+}
+.dndbcs.sheet .sheet-header .ddbCharacterName input {
+  flex: 1;
+}

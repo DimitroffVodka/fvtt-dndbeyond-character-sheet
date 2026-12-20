@@ -26,7 +26,11 @@ function defineSheetClass() {
         dndbcsCreateItem: DNDBeyondCharacterSheet5e.#createItem,
         dndbcsCycleProficiency: DNDBeyondCharacterSheet5e.#cycleProficiency,
         dndbcsEffect: DNDBeyondCharacterSheet5e.#onEffectControl,
-        dndbcsFilter: DNDBeyondCharacterSheet5e.#toggleFilter
+        dndbcsFilter: DNDBeyondCharacterSheet5e.#toggleFilter,
+        dndbcsActionFilter: DNDBeyondCharacterSheet5e.#setActionFilter,
+        dndbcsActivity: DNDBeyondCharacterSheet5e.#onActivity,
+        dndbcsOpenItem: DNDBeyondCharacterSheet5e.#openItem,
+        dndbcsUsePip: DNDBeyondCharacterSheet5e.#onUsePip
       },
       classes: ["dndbcs", "themed", "theme-light"],
       position: {
@@ -110,9 +114,24 @@ function defineSheetClass() {
     }
 
     /**
+     * The filter picked on the Actions tab (all, attack, action, bonus, reaction, other, limited).
+     * @type {string}
+     */
+    _dndbcsActionFilter = "all";
+
+    /**
      * Show or hide item rows to match the active filter buttons and search text.
      */
     _applyDNDBFilters() {
+      // The Actions tab is filtered by CSS, using the data-filter attribute.
+      const actions = this.element.querySelector(".dndbcs-actions");
+      if ( actions ) {
+        actions.dataset.filter = this._dndbcsActionFilter;
+        for ( const button of actions.querySelectorAll(".dndb-filter[data-filter]") ) {
+          button.classList.toggle("active", button.dataset.filter === this._dndbcsActionFilter);
+        }
+      }
+
       for ( const list of this.element.querySelectorAll(".dndbcs-list[data-list]") ) {
         const key = list.dataset.list;
         const filters = this._dndbcsFilters[key] ?? new Set();
@@ -169,6 +188,7 @@ function defineSheetClass() {
 
       context.dndbcs = this._prepareDNDBContext(context);
       context.dndbcs.lists = await this._prepareDNDBLists(context);
+      context.dndbcs.actions = await this._prepareDNDBActions();
       context.dndbcs.effects = this._prepareDNDBEffects();
       await this._prepareBiographyContext(context, options);
       return context;
@@ -273,17 +293,248 @@ function defineSheetClass() {
         };
       });
 
-      // Actions tab: anything usable as an action, bonus action or reaction.
-      // Natural weapons (like Unarmed Strike) are always ready, even when not marked equipped.
-      const isReady = row => !row.canEquip || row.equipped || (row.item.system.type?.value === "natural");
-      const actionInventory = rowsFor(physical).filter(r => isCombat(r) && isReady(r)).sort(sortByName);
-      const actionFeatures = feats.filter(isCombat);
-      const actionSpells = spellbook.map(section => ({
-        ...section,
-        rows: section.rows.filter(r => r.isCastable)
-      })).filter(section => section.rows.length);
+      return { inventory, features, spellbook };
+    }
 
-      return { inventory, features, spellbook, actions: { inventory: actionInventory, features: actionFeatures, spells: actionSpells } };
+    /**
+     * Build the Actions tab, laid out like D&D Beyond's: one section each for
+     * Actions, Bonus Actions, Reactions and Other. Each section has a table of
+     * attacks (anything with a to-hit, a save DC or damage), the basic actions
+     * everyone can take, and the descriptions of features used that way.
+     * @returns {Promise<object>}
+     */
+    async _prepareDNDBActions() {
+      const SECTIONS = ["action", "bonus", "reaction", "other"];
+      const sections = Object.fromEntries(SECTIONS.map(id => [id, { id, attacks: [], features: [] }]));
+      const sectionOf = type => SECTIONS.includes(type) ? type : "other";
+
+      // Only things the character can use right now: equipped gear (natural weapons are
+      // always ready), features, and spells they can cast.
+      const isReady = item => {
+        if ( item.type === "spell" ) {
+          const prepares = CONFIG.DND5E.spellcasting[item.system.method]?.prepares;
+          return (item.system.level === 0) || !prepares || (item.system.prepared > 0);
+        }
+        if ( item.type === "feat" ) return true;
+        if ( !item.system.isPhysical ) return false;
+        return !("equipped" in item.system) || item.system.equipped || (item.system.type?.value === "natural");
+      };
+
+      const items = this.actor.items.filter(i => this._isItemVisible(i) && isReady(i))
+        .sort((a, b) => (a.sort - b.sort) || a.name.localeCompare(b.name, game.i18n.lang));
+
+      for ( const item of items ) {
+        // Enchantments set things up rather than being used in a fight, so they're left out.
+        const activities = (item.system.activities?.filter(a => !a.isHidden && (a.type !== "enchant")) ?? []);
+        if ( !activities.length ) continue;
+
+        let featureSection = null;
+        for ( const activity of activities ) {
+          const section = sectionOf(activity.activation?.type);
+          const row = this._prepareDNDBAttackRow(item, activity, activities.length);
+          if ( row ) sections[section].attacks.push(row);
+          // Remember the first (most important) section this item is used in.
+          if ( !featureSection || (SECTIONS.indexOf(section) < SECTIONS.indexOf(featureSection)) ) {
+            featureSection = section;
+          }
+        }
+
+        // Features (and gear with no attack) also get their description written out.
+        const hasAttack = activities.some(a => this._prepareDNDBAttackRow(item, a, 1));
+        if ( (item.type === "feat") || (item.system.isPhysical && !hasAttack) ) {
+          sections[featureSection].features.push(await this._prepareDNDBFeature(item));
+        }
+      }
+
+      // Weapons first, then spells, then features, like D&D Beyond.
+      const typeOrder = { weapon: 0, spell: 1, feat: 2 };
+      for ( const section of Object.values(sections) ) {
+        section.attacks.sort((a, b) => (typeOrder[a.type] ?? 3) - (typeOrder[b.type] ?? 3));
+      }
+
+      // The actions anyone can take in combat, as links to the rules.
+      const combat = {
+        action: ["attack", "dash", "disengage", "dodge", "grapple", "help", "hide", "Improvise", "influence",
+          "magic", "ready", "search", "shove", "study", "utilize"],
+        bonus: ["twoweaponfighting"],
+        reaction: ["opportunityattacks"],
+        other: ["useanobject"]
+      };
+      const labels = { grapple: "Grapple", shove: "Shove", twoweaponfighting: "Two-Weapon Fighting",
+        opportunityattacks: "Opportunity Attack", useanobject: "Interact with an Object" };
+      const TextEditor = foundry.applications.ux.TextEditor.implementation;
+      for ( const id of SECTIONS ) {
+        const parts = combat[id].map(key => {
+          if ( !(key in CONFIG.DND5E.rules) ) return key;
+          return labels[key] ? `&Reference[${key}]{${labels[key]}}` : `&Reference[${key}]`;
+        });
+        sections[id].combat = await TextEditor.enrichHTML(parts.join(", "));
+        sections[id].label = `DNDBCS.ActionSection.${id}`;
+        sections[id].hasLimited = sections[id].attacks.some(r => r.limited) || sections[id].features.some(f => f.limited);
+        sections[id].hasLimitedAttacks = sections[id].attacks.some(r => r.limited);
+      }
+
+      // Characters with Extra Attack get more than one attack per Attack action.
+      const extra = { "extra attack": 2, "two extra attacks": 3, "three extra attacks": 4 };
+      const attacksPerAction = Math.max(1, ...this.actor.items.map(i => extra[i.name.toLowerCase()] ?? 1));
+
+      return { sections: SECTIONS.map(id => sections[id]), attacksPerAction };
+    }
+
+    /**
+     * Prepare one row of an Actions tab attack table, or return null if the activity
+     * has no to-hit, save or damage to show.
+     * @param {Item5e} item
+     * @param {Activity} activity
+     * @param {number} count  How many activities the item has.
+     * @returns {object|null}
+     */
+    _prepareDNDBAttackRow(item, activity, count) {
+      const labels = activity.labels ?? {};
+      const damage = (labels.damage ?? labels.damages ?? []).find(d => d.formula);
+      const isAttack = activity.type === "attack";
+      const isSave = activity.type === "save";
+      if ( !isAttack && !isSave && !damage ) return null;
+
+      // Hit / DC column.
+      let hit = null;
+      if ( isAttack ) hit = { type: "attack", value: labels.toHit ?? "" };
+      else if ( isSave ) {
+        const abilities = Array.from(activity.save?.ability ?? []);
+        hit = {
+          type: "save",
+          dc: activity.save?.dc?.value ?? "",
+          ability: abilities.map(a => CONFIG.DND5E.abilities[a]?.abbreviation ?? a).join("/").toUpperCase()
+        };
+      }
+
+      // Damage column, with the damage type's icon.
+      const damageType = damage?.damageType;
+      const typeConfig = CONFIG.DND5E.damageTypes[damageType] ?? CONFIG.DND5E.healingTypes[damageType];
+
+      // Range column: "20 (60)" for thrown or ranged weapons, "5 ft. Reach" for melee.
+      const isMelee = (activity.attack?.type?.value === "melee")
+        || ((activity.type !== "attack") && (item.type === "weapon")
+          && ["simpleM", "martialM", "natural", "improv"].includes(item.system.type?.value));
+      const source = item.type === "weapon" ? item.system.range : activity.range;
+      let range;
+      if ( Number(source?.value) && (source.units === "ft" || source.units === "m") ) {
+        const long = Number(source.long) || null;
+        range = { value: source.value, long, units: `${source.units}.`, note: (isMelee && !long) ? "Reach" : "" };
+        if ( isMelee && !long && source.reach ) range.value = source.reach;
+      } else if ( source?.units && !["", "none"].includes(source.units) ) {
+        range = { text: labels.range ?? CONFIG.DND5E.rangeTypes?.[source.units] ?? source.units };
+      }
+
+      // Name and the small grey line underneath it.
+      const defaultName = game.i18n.localize(activity.constructor.metadata?.title ?? "");
+      const namedActivity = (count > 1) && activity.name && (activity.name !== defaultName) && (activity.name !== item.name);
+      let name = item.name;
+      const subtitle = [];
+      if ( item.type === "weapon" ) {
+        subtitle.push(game.i18n.localize(isMelee ? "DNDBCS.MeleeWeapon" : "DNDBCS.RangedWeapon"));
+      } else if ( item.type === "spell" ) {
+        subtitle.push(item.labels.level ?? "");
+      } else if ( item.type === "feat" ) {
+        subtitle.push(CONFIG.DND5E.featureTypes[item.system.type?.value]?.label ?? "");
+      }
+      if ( namedActivity ) {
+        if ( item.type === "feat" ) {
+          name = activity.name;
+          subtitle.splice(0, 1, item.name);
+        } else subtitle.push(activity.name);
+      }
+
+      // Notes column: weapon properties, spell components, or uses left.
+      const notes = [];
+      if ( item.type === "weapon" ) {
+        for ( const p of item.system.properties ?? [] ) {
+          const label = CONFIG.DND5E.itemProperties[p]?.label;
+          if ( label && (p !== "mgc") ) notes.push(game.i18n.localize(label));
+        }
+        const mastery = CONFIG.DND5E.weaponMasteries?.[item.system.mastery]?.label;
+        if ( mastery ) notes.push(game.i18n.localize(mastery));
+        if ( Number(item.system.range?.long) ) notes.push(`Range (${item.system.range.value}/${item.system.range.long})`);
+      } else if ( item.type === "spell" ) {
+        if ( item.system.properties?.has("concentration") ) notes.push(game.i18n.localize("DND5E.Concentration"));
+        if ( item.labels.components?.vsm ) notes.push(item.labels.components.vsm.replace(/,\s*/g, "/"));
+      }
+      const limited = this._dndbcsUsesNote(item, activity);
+      if ( limited ) notes.push(limited);
+
+      return {
+        itemId: item.id,
+        activityId: activity.id,
+        name,
+        subtitle: subtitle.filter(s => s).join(" • "),
+        img: item.img,
+        type: item.type,
+        isSpell: item.type === "spell",
+        range,
+        hit,
+        damage: damage ? {
+          formula: damage.formula.replace(/\s+/g, ""),
+          icon: typeConfig?.icon ?? "",
+          label: typeConfig?.label ?? ""
+        } : null,
+        notes: notes.join(", "),
+        limited: !!limited
+      };
+    }
+
+    /**
+     * A short "uses left" note, like "2/2 LR", when the activity spends limited uses.
+     * @param {Item5e} item
+     * @param {Activity} activity
+     * @returns {string}
+     */
+    _dndbcsUsesNote(item, activity) {
+      const own = activity.uses;
+      if ( own?.max ) {
+        const period = CONFIG.DND5E.limitedUsePeriods[own.recovery?.[0]?.period]?.abbreviation ?? "";
+        return `${own.value}/${own.max} ${period}`.trim();
+      }
+      const spendsItemUses = activity.consumption?.targets?.some(t => (t.type === "itemUses") && !t.target);
+      const uses = item.system.uses;
+      if ( spendsItemUses && uses?.max ) {
+        const period = CONFIG.DND5E.limitedUsePeriods[uses.recovery?.[0]?.period]?.abbreviation ?? "";
+        return `${uses.value}/${uses.max} ${period}`.trim();
+      }
+      return "";
+    }
+
+    /**
+     * Prepare a feature's description block for the Actions tab, with its limited uses.
+     * @param {Item5e} item
+     * @returns {Promise<object>}
+     */
+    async _prepareDNDBFeature(item) {
+      const description = item.system.description?.chat || item.system.description?.value || "";
+      const enriched = await foundry.applications.ux.TextEditor.implementation.enrichHTML(description, {
+        rollData: item.getRollData(), relativeTo: item, secrets: item.isOwner
+      });
+      const uses = item.system.uses;
+      const max = Number(uses?.max) || 0;
+      let usesData = null;
+      if ( max ) {
+        const spent = max - (uses.value ?? 0);
+        const period = uses.recovery?.[0]?.period;
+        usesData = {
+          value: uses.value,
+          max,
+          // Up to 10 uses are shown as boxes to tick, like D&D Beyond. More than that uses a number box.
+          pips: max <= 10 ? Array.fromRange(max).map(i => ({ index: i, spent: i < spent })) : null,
+          recovery: game.i18n.localize(CONFIG.DND5E.limitedUsePeriods[period]?.label ?? "")
+        };
+      }
+      return {
+        itemId: item.id,
+        name: item.name,
+        subtitle: item.type === "feat" ? "" : game.i18n.localize(CONFIG.Item.typeLabels[item.type]),
+        description: enriched,
+        uses: usesData,
+        limited: !!max
+      };
     }
 
     /**
@@ -375,6 +626,67 @@ function defineSheetClass() {
       if ( filters.has(filter) ) filters.delete(filter);
       else filters.add(filter);
       this._applyDNDBFilters();
+    }
+
+    /**
+     * Pick a filter on the Actions tab. Only one filter is on at a time, like D&D Beyond.
+     * @this {DNDBeyondCharacterSheet5e}
+     * @param {PointerEvent} event
+     * @param {HTMLElement} target
+     */
+    static #setActionFilter(event, target) {
+      this._dndbcsActionFilter = target.dataset.filter ?? "all";
+      this._applyDNDBFilters();
+    }
+
+    /**
+     * Use an activity, or roll its attack or damage, from the Actions tab.
+     * @this {DNDBeyondCharacterSheet5e}
+     * @param {PointerEvent} event
+     * @param {HTMLElement} target
+     */
+    static async #onActivity(event, target) {
+      const { itemId, activityId } = target.closest("[data-item-id]")?.dataset ?? {};
+      const item = this.actor.items.get(itemId);
+      if ( !item ) return;
+      const activity = activityId ? item.system.activities?.get(activityId) : null;
+      if ( !activity ) return item.use({ event });
+      switch ( target.dataset.roll ) {
+        case "attack":
+          if ( activity.rollAttack ) return activity.rollAttack({ event });
+          break;
+        case "damage":
+          if ( activity.rollDamage ) return activity.rollDamage({ event });
+          break;
+      }
+      return activity.use({ event });
+    }
+
+    /**
+     * Open an item's own sheet from the Actions tab.
+     * @this {DNDBeyondCharacterSheet5e}
+     * @param {PointerEvent} event
+     * @param {HTMLElement} target
+     */
+    static #openItem(event, target) {
+      const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+      return item?.sheet.render({ force: true });
+    }
+
+    /**
+     * Tick or untick a limited-use box. Clicking a ticked box unticks it and every box after it.
+     * @this {DNDBeyondCharacterSheet5e}
+     * @param {PointerEvent} event
+     * @param {HTMLElement} target
+     */
+    static #onUsePip(event, target) {
+      if ( !this.isEditable ) return;
+      const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+      if ( !item ) return;
+      const index = Number(target.dataset.index);
+      const spent = (item.system.uses.max - item.system.uses.value);
+      const newSpent = index < spent ? index : index + 1;
+      return item.update({ "system.uses.spent": newSpent });
     }
 
     /**
