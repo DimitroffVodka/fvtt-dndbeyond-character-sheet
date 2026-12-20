@@ -20,8 +20,7 @@
   ],
   "styles": [
     "css/dndbeyond-v14-base.css",
-    "css/dndbeyond-character-sheet.css",
-    "css/dndbeyond-actions.css"
+    "css/dndbeyond-character-sheet.css"
   ],
   "relationships": {
     "systems": [

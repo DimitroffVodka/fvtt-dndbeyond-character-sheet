@@ -1,3 +1,6 @@
+/* The Actions tab styles live in their own file. */
+@import url("dndbeyond-actions.css");
+
 /*
  * Legacy dnd5e styles.
  *

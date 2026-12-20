@@ -19,17 +19,28 @@
   padding: 0;
 }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-filter {
-  padding: 3px 9px;
+  padding: 5px 12px;
   border-radius: 4px;
   background: #ebebeb;
   color: #838383;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 18px;
   text-transform: uppercase;
   cursor: pointer;
 }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-filter:hover { color: #12181c; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-filter.active { background: var(--dndb-red); color: #fff; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-filter.active,
+.dndbcs.sheet.actor .dndbcs-actions[data-filter="all"] .dndb-filter[data-filter="all"],
+.dndbcs.sheet.actor .dndbcs-actions[data-filter="attack"] .dndb-filter[data-filter="attack"],
+.dndbcs.sheet.actor .dndbcs-actions[data-filter="action"] .dndb-filter[data-filter="action"],
+.dndbcs.sheet.actor .dndbcs-actions[data-filter="bonus"] .dndb-filter[data-filter="bonus"],
+.dndbcs.sheet.actor .dndbcs-actions[data-filter="reaction"] .dndb-filter[data-filter="reaction"],
+.dndbcs.sheet.actor .dndbcs-actions[data-filter="other"] .dndb-filter[data-filter="other"],
+.dndbcs.sheet.actor .dndbcs-actions[data-filter="limited"] .dndb-filter[data-filter="limited"] {
+  background: var(--dndb-red);
+  color: #fff;
+}
 
 /* Section header: red title with a line under it */
 .dndbcs.sheet.actor .dndbcs-actions .dndb-section { margin-bottom: 22px; }
@@ -46,38 +57,38 @@
   border: none;
   color: var(--dndb-red);
   font-family: "Roboto Condensed", Roboto, sans-serif;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   text-transform: uppercase;
 }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-attacks-per-action { font-size: 14px; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-attacks-per-action { font-size: 16px; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attacks-per-action::before { content: "• "; color: var(--dndb-red); }
 
 /* Attack table: icon | name | range | hit/DC | damage | notes */
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-head,
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-row {
   display: grid;
-  grid-template-columns: 32px minmax(120px, 2.4fr) 62px 56px 86px minmax(60px, 2fr);
+  grid-template-columns: 40px minmax(150px, 230px) 76px 72px 104px minmax(80px, 1fr);
   align-items: center;
-  column-gap: 6px;
+  column-gap: 8px;
 }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-head {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
 }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-head .dndb-col-name { grid-column: 2; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-row {
-  padding: 5px 0;
+  padding: 7px 0;
   border-bottom: 1px dashed var(--dndb-border);
-  min-height: 44px;
+  min-height: 52px;
 }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-row:last-child { border-bottom: none; }
 
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-icon {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--dndb-red);
   border-radius: 4px;
   background-size: cover;
@@ -87,17 +98,17 @@
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-icon:hover { box-shadow: 0 0 4px var(--dndb-red); }
 
 .dndbcs.sheet.actor .dndbcs-actions .dndb-col-name { display: flex; flex-direction: column; min-width: 0; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-attack-name { font-size: 14px; line-height: 1.1; cursor: pointer; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-attack-name { font-size: 17px; line-height: 1.15; cursor: pointer; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-name.spell { font-style: italic; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-attack-name:hover { color: var(--dndb-red); text-shadow: none; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-attack-subtitle { font-size: 11px; color: var(--dndb-grey); line-height: 1.2; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-attack-subtitle { font-size: 12px; color: var(--dndb-grey); line-height: 1.2; }
 
 .dndbcs.sheet.actor .dndbcs-actions .dndb-col-range { line-height: 1.1; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-range-value { font-size: 15px; font-weight: 700; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-range-value { font-size: 18px; font-weight: 700; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-range-unit,
-.dndbcs.sheet.actor .dndbcs-actions .dndb-range-long { font-size: 11px; color: var(--dndb-grey); margin-left: 2px; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-range-note { display: block; font-size: 11px; color: var(--dndb-grey); }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-range-text { font-size: 13px; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-range-long { font-size: 13px; color: var(--dndb-grey); margin-left: 2px; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-range-note { display: block; font-size: 12px; color: var(--dndb-grey); }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-range-text { font-size: 16px; }
 
 /* The bordered boxes you click to roll */
 .dndbcs.sheet.actor .dndbcs-actions .dndb-box {
@@ -105,23 +116,23 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 32px;
-  padding: 0 6px;
+  min-height: 38px;
+  padding: 0 8px;
   border: 1px solid #c8ccd0;
   border-radius: 4px;
   background: #fff;
-  font-size: 14px;
+  font-size: 16px;
   white-space: nowrap;
   cursor: pointer;
 }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-box:hover { border-color: var(--dndb-red); text-shadow: none; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-hit { min-width: 44px; font-size: 18px; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-damage dnd5e-icon { --icon-size: 15px; --icon-fill: #12181c; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-hit { min-width: 52px; font-size: 21px; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-damage-icon { width: 18px; height: 18px; border: none; margin-left: 2px; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-save { display: flex; flex-direction: column; line-height: 1.1; cursor: pointer; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-save-dc { font-size: 16px; font-weight: 700; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-save-ability { font-size: 11px; font-weight: 700; color: var(--dndb-grey); }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-save-dc { font-size: 19px; font-weight: 700; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-save-ability { font-size: 12px; font-weight: 700; color: var(--dndb-grey); }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-none { font-weight: 700; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-col-notes { font-size: 12px; color: var(--dndb-grey); }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-col-notes { font-size: 14px; color: var(--dndb-grey); }
 
 /* Actions in Combat: a grey bar down the left with the basic actions */
 .dndbcs.sheet.actor .dndbcs-actions .dndb-combat { margin: 10px 0 12px; }
@@ -129,14 +140,14 @@
 .dndbcs.sheet.actor .dndbcs-actions .dndb-feature-name {
   margin: 0 0 4px;
   font-family: "Roboto Condensed", Roboto, sans-serif;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
 }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-combat-list {
   border-left: 3px solid #e0e0e0;
   padding: 2px 0 2px 12px;
   font-family: Roboto, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 .dndbcs.sheet.actor .dndbcs-actions a.content-link {
@@ -153,11 +164,11 @@
 .dndbcs.sheet.actor .dndbcs-actions .dndb-combat-list a.content-link { border-bottom: none; }
 
 /* Feature descriptions */
-.dndbcs.sheet.actor .dndbcs-actions .dndb-feature { margin-bottom: 12px; font-family: Roboto, Helvetica, sans-serif; font-size: 13px; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-feature { margin-bottom: 14px; font-family: Roboto, Helvetica, sans-serif; font-size: 15px; line-height: 1.4; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-feature-heading { display: flex; align-items: center; gap: 6px; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-feature-name { margin: 0; cursor: pointer; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-feature-name:hover { color: var(--dndb-red); text-shadow: none; }
-.dndbcs.sheet.actor .dndbcs-actions .dndb-feature-subtitle { color: var(--dndb-grey); font-size: 12px; }
+.dndbcs.sheet.actor .dndbcs-actions .dndb-feature-subtitle { color: var(--dndb-grey); font-size: 14px; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-use-button {
   margin-left: auto;
   padding: 1px 8px;
@@ -165,9 +176,9 @@
   background: var(--dndb-red);
   color: #fff;
   font-family: "Roboto Condensed", Roboto, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 16px;
+  line-height: 18px;
   height: auto;
   text-transform: uppercase;
   cursor: pointer;
@@ -176,8 +187,8 @@
 .dndbcs.sheet.actor .dndbcs-actions .dndb-feature-description p { margin: 3px 0; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-feature-uses { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
 .dndbcs.sheet.actor .dndbcs-actions .dndb-pip {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border: 1px solid #c8ccd0;
   border-radius: 2px;
   background: #fff;
