@@ -1,0 +1,9 @@
+{{!-- Limited uses, or recharge state. --}}
+{{#if row.uses.isOnCooldown}}
+<a class="item-recharge rollable item-action" data-action="recharge">{{row.labels.recharge}}</a>
+{{else if row.uses.hasRecharge}}
+{{localize "DND5E.Charged"}}
+{{else if row.uses.hasUses}}
+<input type="text" inputmode="numeric" data-name="system.uses.value" value="{{row.uses.value}}" placeholder="0" />
+/ {{row.uses.max}}
+{{/if}}

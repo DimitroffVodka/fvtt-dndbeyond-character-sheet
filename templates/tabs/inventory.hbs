@@ -1,0 +1,47 @@
+<dnd5e-inventory class="dndbcs-list" data-list="inventory">
+    <div class="inventory-filters">
+        {{> "dndbcs.action-filters" list="inventory" search=true}}
+        <ol class="currency flexrow">
+            {{#each dndbcs.currency as |c|}}
+            <label class="denomination {{c.key}}" data-tooltip="{{c.label}}"></label>
+            <input type="text" inputmode="numeric" name="system.currency.{{c.key}}" value="{{c.value}}" />
+            {{/each}}
+            <h3 class="currency-convert-button">
+                <a class="currency-convert rollable item-action" data-action="currency"
+                   data-tooltip="DND5E.CurrencyManager.Title">{{localize "DNDBCS.Currency"}}</a>
+            </h3>
+        </ol>
+    </div>
+
+    <ol class="items-list inventory-list">
+        {{#each dndbcs.lists.inventory as |section|}}
+        <li class="inventory-header flexrow">
+            <h3 class="item-name flexrow">{{localize section.label}}</h3>
+            <div class="item-detail item-weight">{{localize "DND5E.Weight"}}</div>
+            <div class="item-detail item-equipped">{{localize "DND5E.Equipped"}}</div>
+            <div class="item-detail item-uses">{{localize "DND5E.Charges"}}</div>
+            <div class="item-detail item-action">{{localize "DND5E.Usage"}}</div>
+            {{#if @root.owner}}
+            <div class="item-controls">
+                <a class="item-control item-create" data-action="dndbcsCreateItem" data-type="{{section.type}}">
+                    <i class="fas fa-plus"></i> {{localize "DND5E.Add"}}
+                </a>
+            </div>
+            {{/if}}
+        </li>
+        <ol class="item-list">
+            {{#each section.rows as |row|}}
+            {{> "dndbcs.item-row" row=row physical=true usage=true}}
+            {{/each}}
+        </ol>
+        {{/each}}
+    </ol>
+
+    {{#with dndbcs.encumbrance}}
+    <div class="encumbrance {{#if encumbered}}encumbered{{/if}}" role="meter" aria-label="{{localize 'DND5E.Encumbrance'}}"
+         aria-valuenow="{{value}}" aria-valuemin="0" aria-valuemax="{{max}}" style="--percentage: {{pct}}%">
+        <span class="encumbrance-bar" style="width: {{pct}}%"></span>
+        <label>{{value}} / {{max}} {{@root.dndbcs.weightUnit}}</label>
+    </div>
+    {{/with}}
+</dnd5e-inventory>

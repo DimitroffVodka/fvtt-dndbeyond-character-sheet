@@ -1,4 +1,1113 @@
 /*
+ * Legacy dnd5e styles.
+ *
+ * The original sheet was built for dnd5e 2.x and relied on that system's
+ * stylesheet for many basics (parchment background, inputs, item lists).
+ * dnd5e 5+ no longer ships those rules, so they are copied here from
+ * dnd5e 2.4.0 (MIT licence, https://github.com/foundryvtt/dnd5e) with their
+ * `.dnd5e` scope renamed to `.dndbcs`, so they only affect this sheet.
+ * Generated from dnd5e.css lines 25-729 and 758-1420.
+ */
+
+.dndbcs .flexrow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.dndbcs .flexrow > * {
+  flex: 1;
+}
+.dndbcs .flexrow .flex1 {
+  flex: 1;
+}
+.dndbcs .flexrow .flex2 {
+  flex: 2;
+}
+.dndbcs .flexrow .flex3 {
+  flex: 3;
+}
+.dndbcs .flexrow .flex4 {
+  flex: 4;
+}
+.dndbcs .flexcol {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.dndbcs .flexcol > * {
+  flex: 1;
+}
+.dndbcs .flexcol .flex1 {
+  flex: 1;
+}
+.dndbcs .flexcol .flex2 {
+  flex: 2;
+}
+.dndbcs .flexcol .flex3 {
+  flex: 3;
+}
+.dndbcs .flexcol .flex4 {
+  flex: 4;
+}
+.dndbcs .window-content {
+  font-size: 13px;
+}
+.dndbcs h3 {
+  border-bottom: none;
+}
+.dndbcs input[type="text"],
+.dndbcs input[type="number"],
+.dndbcs select {
+  height: calc(100% - 2px);
+  border: 1px solid #7a7971;
+  background: rgba(0, 0, 0, 0.05);
+  color: #191813;
+}
+.dndbcs input[type="text"]:hover,
+.dndbcs input[type="number"]:hover,
+.dndbcs input[type="checkbox"]:hover,
+.dndbcs input[type="text"]:focus,
+.dndbcs input[type="number"]:focus,
+.dndbcs input[type="checkbox"]:focus {
+  border: 1px solid #111;
+  box-shadow: 0 0 8px red;
+}
+.dndbcs input:disabled,
+.dndbcs select:disabled,
+.dndbcs textarea:disabled {
+  color: #4b4a44;
+  border: 1px solid transparent !important;
+  outline: none !important;
+}
+.dndbcs input:disabled:hover,
+.dndbcs select:disabled:hover,
+.dndbcs textarea:disabled:hover,
+.dndbcs input:disabled:focus,
+.dndbcs select:disabled:focus,
+.dndbcs textarea:disabled:focus {
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+  outline: none !important;
+}
+.dndbcs button {
+  background: rgba(0, 0, 0, 0.1);
+  border: 2px groove #eeede0;
+}
+.dndbcs .secret .reveal {
+  border: 1px dashed var(--color-border-light-primary);
+  background: rgba(255, 255, 240, 0.8);
+}
+.dndbcs .locked .secret .reveal {
+  display: none;
+}
+.dndbcs .form-group label {
+  flex: 2;
+  color: #4b4a44;
+  font-weight: bold;
+}
+.dndbcs .form-group .form-fields {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.dndbcs .form-group .form-fields > * {
+  flex: 1;
+}
+.dndbcs .form-group .form-fields .flex1 {
+  flex: 1;
+}
+.dndbcs .form-group .form-fields .flex2 {
+  flex: 2;
+}
+.dndbcs .form-group .form-fields .flex3 {
+  flex: 3;
+}
+.dndbcs .form-group .form-fields .flex4 {
+  flex: 4;
+}
+.dndbcs .form-group .form-fields > * {
+  margin: 0 3px 0 0;
+}
+.dndbcs .form-group .form-fields > *:last-child {
+  margin-right: 0;
+}
+.dndbcs .form-group.stacked > label {
+  flex: 0 0 100%;
+  margin: 0;
+}
+.dndbcs .form-group.stacked label.checkbox,
+.dndbcs .form-group.stacked label.radio {
+  flex: auto;
+  text-align: left;
+}
+.dndbcs .form-header {
+  margin: 0 0 0.25em 0;
+  padding: 2px 0;
+  border-top: 2px groove #eeede0;
+  border-bottom: 2px groove #eeede0;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.dndbcs .tag {
+  display: inline-block;
+  margin: 0 2px 0 0;
+  padding: 0 3px;
+  font-size: 10px;
+  line-height: 16px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.05);
+}
+.dndbcs.hd-config .form-group button.increment,
+.dndbcs.hd-config .form-group button.decrement {
+  flex: 0 0 1rem;
+  line-height: 1rem;
+}
+.dndbcs.hd-config .form-group button.decrement {
+  margin-right: 0;
+}
+.dndbcs.hd-config .form-group span.sep {
+  margin: 0;
+}
+.dndbcs.hd-config .form-group input {
+  flex: 0 0 2rem;
+  text-align: center;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+.dndbcs.sheet .window-content {
+  overflow-y: hidden;
+  padding: 5px;
+  background: url("../../../ui/parchment.jpg") repeat;
+  font-size: 13px;
+  color: #191813;
+}
+.dndbcs.sheet .window-content form {
+  height: 100%;
+  overflow: hidden;
+}
+.dndbcs.sheet .window-content .tab {
+  height: 100%;
+  overflow-y: auto;
+  align-content: flex-start;
+}
+.dndbcs.sheet input[type="text"],
+.dndbcs.sheet input[type="number"] {
+  background: none;
+  border: 1px solid transparent;
+}
+.dndbcs.sheet input[type="text"]:hover,
+.dndbcs.sheet input[type="number"]:hover,
+.dndbcs.sheet input[type="text"]:focus,
+.dndbcs.sheet input[type="number"]:focus {
+  border: 1px solid #111;
+}
+.dndbcs.sheet select {
+  flex: 1;
+  font-size: 12px;
+  height: 22px;
+  background: transparent;
+}
+.dndbcs.sheet .editable .rollable:hover {
+  cursor: pointer;
+}
+.dndbcs.sheet .editable h4.rollable:hover,
+.dndbcs.sheet .editable .rollable:hover > h4 {
+  color: #000;
+  text-shadow: 0 0 10px red;
+}
+.dndbcs.sheet span.sep {
+  flex: none;
+  margin: 0 1px;
+  display: inline;
+  position: relative;
+  color: #7a7971;
+  font-weight: normal;
+}
+.dndbcs.sheet .editor {
+  height: 100%;
+}
+.dndbcs.sheet .editor .tox-toolbar-overlord,
+.dndbcs.sheet .editor .tox-toolbar__primary {
+  background: none;
+}
+.dndbcs.sheet .warnings,
+.dndbcs.sheet .info {
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dndbcs.sheet .warnings .notification,
+.dndbcs.sheet .info .notification {
+  font-family: 'Signika', sans-serif;
+  font-weight: normal;
+  font-size: 13px;
+  box-shadow: none;
+  padding: 2px 8px;
+  margin-bottom: 2px;
+}
+.dndbcs.sheet .warnings .warning,
+.dndbcs.sheet .info .warning,
+.dndbcs.sheet .warnings .error,
+.dndbcs.sheet .info .error {
+  text-shadow: black 0 0 1px, rgba(0, 0, 0, 0.75) 0 0 2px, rgba(0, 0, 0, 0.5) 0 0 4px;
+}
+.dndbcs.sheet .sheet-header {
+  flex: 0 0 100px;
+  border-bottom: 2px groove #eeede0;
+}
+.dndbcs.sheet .sheet-header .header-details {
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.dndbcs.sheet .sheet-header .header-details .summary select {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: capitalize;
+  font-weight: 100;
+}
+.dndbcs.sheet .sheet-header h1 {
+  flex: 1;
+  border-bottom: none;
+  height: 60px;
+  margin: 0;
+  padding: 5px;
+}
+.dndbcs.sheet .sheet-header h1 input {
+  display: block;
+  height: 50px;
+  font-size: 32px;
+  margin: 0;
+}
+.dndbcs.sheet .sheet-header img.profile {
+  flex: 0 0 100px;
+  max-width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border: none;
+  border-right: 2px groove #eeede0;
+}
+.dndbcs.sheet .sheet-header .summary {
+  flex: 0 0 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px groove #eeede0;
+  border-bottom: none;
+}
+.dndbcs.sheet .sheet-header .summary li {
+  height: calc(100% - 6px);
+  float: left;
+  margin: 2px 0;
+  padding: 0;
+  border-right: 2px groove #eeede0;
+  line-height: 34px;
+  color: #4b4a44;
+}
+.dndbcs.sheet .sheet-header .summary li:last-child {
+  border-right: none;
+}
+.dndbcs.sheet .sheet-navigation {
+  flex: 0 0 30px;
+  margin-bottom: 5px;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.dndbcs.sheet .sheet-navigation .item {
+  height: 30px;
+  line-height: 32px;
+  margin: 0 24px;
+  border-bottom: 3px solid #b5b3a4;
+}
+.dndbcs.sheet .sheet-navigation .item.active {
+  border-bottom: 3px solid #44191A;
+}
+.dndbcs.sheet .sheet-body {
+  flex: 1;
+  overflow: hidden;
+}
+.dndbcs.sheet .filter-list {
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 16px;
+  max-width: 70%;
+}
+.dndbcs.sheet .filter-list .filter-icon {
+  flex: none;
+  font-size: 14px;
+  color: #7a7971;
+}
+.dndbcs.sheet .filter-list .filter-item {
+  text-align: center;
+  font-size: 12px;
+  margin: 0 6px 0 0;
+  border-bottom: 3px solid #b5b3a4;
+  white-space: nowrap;
+}
+.dndbcs.sheet .filter-list .filter-item:last-child {
+  margin: 0;
+}
+.dndbcs.sheet .filter-list .filter-item:hover {
+  text-shadow: 0 0 4px red;
+  border-bottom: 3px solid #7a7971;
+}
+.dndbcs.sheet .filter-list .filter-item.active {
+  border-bottom: 3px solid #44191A;
+}
+.dndbcs.sheet .traits {
+  margin: 5px 0 0;
+}
+.dndbcs.sheet .traits .traits-list {
+  flex: 0 0 100%;
+  line-height: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dndbcs.sheet .trait-selector,
+.dndbcs.sheet .proficiency-selector {
+  flex: 0 0 16px;
+  padding: 2px 0;
+  color: #999;
+  font-size: 10px;
+}
+.dndbcs .items-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  color: #7a7971;
+}
+.dndbcs .items-list .item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dndbcs .items-list .item-name {
+  flex: 2;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  text-align: left;
+  align-items: center;
+}
+.dndbcs .items-list .item-name h3,
+.dndbcs .items-list .item-name h4 {
+  margin: 0;
+  white-space: nowrap;
+  overflow-x: hidden;
+}
+.dndbcs .items-list .item-controls {
+  flex: 0 0 60px;
+  justify-content: space-between;
+}
+.dndbcs .items-list .item-controls a {
+  font-size: 12px;
+  text-align: center;
+}
+.dndbcs .items-list .item {
+  align-items: center;
+  padding: 0 2px;
+  border-bottom: 1px solid #c9c7b8;
+}
+.dndbcs .items-list .item:last-child {
+  border-bottom: none;
+}
+.dndbcs .items-list .item .item-name {
+  color: #191813;
+}
+.dndbcs .items-list .item .item-name .item-image {
+  flex: 0 0 30px;
+  height: 30px;
+  background-size: cover;
+  background-position: 50% 0;
+  border: none;
+  margin-right: 5px;
+}
+.dndbcs .items-list .items-header {
+  height: 28px;
+  margin: 2px 0;
+  padding: 0;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.05);
+  border: 2px groove #eeede0;
+  font-weight: bold;
+}
+.dndbcs .items-list .items-header > * {
+  font-size: 12px;
+  text-align: center;
+}
+.dndbcs .items-list .items-header h3 {
+  padding-left: 5px;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+  font-size: 16px;
+}
+.dndbcs .effects .item .effect-source,
+.dndbcs .effects .item .effect-duration,
+.dndbcs .effects .item .effect-controls {
+  text-align: center;
+  border-left: 1px solid #c9c7b8;
+  border-right: 1px solid #c9c7b8;
+  font-size: 12px;
+}
+.dndbcs .effects .item .effect-controls {
+  border: none;
+}
+.dndbcs.actor-armor-config .ac-field input,
+.dndbcs.actor-hit-points-config .ac-field input,
+.dndbcs.actor-armor-config .hp-field input,
+.dndbcs.actor-hit-points-config .hp-field input {
+  font-size: 3em;
+  text-align: center;
+}
+.dndbcs.select-items-prompt .dialog-content {
+  margin-bottom: 1em;
+}
+.dndbcs.select-items-prompt .items-list {
+  margin-top: 0.5em;
+}
+.dndbcs.select-items-prompt .item-name > label,
+.dndbcs.select-items-prompt .item-image,
+.dndbcs.select-items-prompt input {
+  cursor: pointer;
+}
+.dndbcs.select-items-prompt .item-name > label {
+  align-items: center;
+}
+.dndbcs.select-items-prompt .window-content {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.dndbcs.sheet.actor .config-button {
+  color: #4b4a44;
+  font-size: 10px;
+  font-weight: normal;
+}
+.dndbcs.sheet.actor .sheet-header img.profile {
+  flex: 0 0 160px;
+  max-width: 160px;
+  height: 160px;
+}
+.dndbcs.sheet.actor .sheet-header h1.charname {
+  flex: 1;
+  height: 60px;
+  padding: 0;
+}
+.dndbcs.sheet.actor .sheet-header h1.charname input {
+  height: 40px;
+  margin: 10px 0;
+}
+.dndbcs.sheet.actor .sheet-header .header-exp {
+  flex: 0 0 150px;
+  max-width: 18em;
+  margin-right: 3px;
+  height: 60px;
+  justify-content: flex-end;
+  text-align: right;
+}
+.dndbcs.sheet.actor .sheet-header .summary {
+  height: 30px;
+  border-bottom: 2px groove #eeede0;
+  font-size: 18px;
+}
+.dndbcs.sheet.actor .sheet-header .summary input,
+.dndbcs.sheet.actor .sheet-header .summary span {
+  display: block;
+  height: 24px;
+  line-height: 24px;
+}
+.dndbcs.sheet.actor .sheet-header .summary span {
+  margin-inline: 4px;
+  border-block-start: 1px solid transparent;
+  white-space: nowrap;
+}
+.dndbcs.sheet.actor .sheet-header .summary select {
+  position: relative;
+  top: -4px;
+}
+.dndbcs.sheet.actor .sheet-header .attributes {
+  flex: 0 0 100%;
+  margin: 0;
+}
+.dndbcs.sheet.actor .sheet-header .attributes .attribute {
+  position: relative;
+  height: 70px;
+  margin: 0;
+  border: none;
+  border-right: 2px groove #eeede0;
+  border-radius: 0;
+}
+.dndbcs.sheet.actor .sheet-header .attributes .attribute:last-child {
+  border-right: none;
+}
+.dndbcs.sheet.actor .sheet-header .attributes .attribute .attribute-name {
+  position: relative;
+}
+.dndbcs.sheet.actor .sheet-header .attributes .attribute .attribute-value {
+  height: 30px;
+  line-height: 30px;
+}
+.dndbcs.sheet.actor .sheet-header .attributes .attribute .config-button {
+  position: absolute;
+  padding: 4px;
+  right: 0;
+  top: 0;
+  display: none;
+}
+.dndbcs.sheet.actor .sheet-header .attributes .attribute:hover .config-button {
+  display: block;
+}
+.dndbcs.sheet.actor .sheet-header .attributes .attribute input.temphp {
+  width: 48%;
+}
+.dndbcs.sheet.actor h4.box-title {
+  height: 18px;
+  line-height: 16px;
+  margin: 4px 8px 2px;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 700;
+  font-size: 18px;
+  color: #4b4a44;
+  border-bottom: 1px solid #c9c7b8;
+  white-space: nowrap;
+}
+.dndbcs.sheet.actor .tab.attributes {
+  overflow: hidden;
+  align-items: flex-start;
+}
+.dndbcs.sheet.actor ul.attributes {
+  flex: 0 0 60px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dndbcs.sheet.actor ul.attributes li.attribute {
+  height: 60px;
+  margin: 0 5px 0 0;
+  border: 2px groove #eeede0;
+  border-radius: 4px;
+  text-align: center;
+}
+.dndbcs.sheet.actor ul.attributes li.attribute:last-child {
+  margin: 0;
+}
+.dndbcs.sheet.actor ul.attributes li.attribute .attribute-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 28px;
+  line-height: 28px;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.dndbcs.sheet.actor ul.attributes li.attribute .attribute-value > * {
+  font-weight: 400;
+  font-size: 24px;
+}
+.dndbcs.sheet.actor ul.attributes li.attribute .attribute-value.multiple input,
+.dndbcs.sheet.actor ul.attributes li.attribute .attribute-value.multiple span:not(.sep) {
+  flex: 0 0 33%;
+}
+.dndbcs.sheet.actor ul.attributes li.attribute .attribute-footer {
+  flex: 0 0 18px;
+  margin-top: -1px;
+  line-height: 18px;
+  font-family: "Signika", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.dndbcs.sheet.actor .ability-scores {
+  flex: 0 0 100px;
+  align-content: flex-start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: "Modesto Condensed", "Palatino Linotype", serif;
+  font-size: 20px;
+  font-weight: 700;
+  border: 2px groove #eeede0;
+  border-radius: 3px;
+}
+.dndbcs.sheet.actor .ability-scores .ability {
+  height: 70px;
+  text-align: center;
+  border-bottom: 2px groove #eeede0;
+  position: relative;
+}
+.dndbcs.sheet.actor .ability-scores .ability:last-child {
+  border-bottom: none;
+  margin-bottom: -3px;
+}
+.dndbcs.sheet.actor .ability-scores .ability input.ability-score {
+  height: 30px;
+  width: 36px;
+  margin: 0 auto;
+  line-height: 32px;
+  font-size: 24px;
+}
+.dndbcs.sheet.actor .ability-scores .ability .config-button {
+  right: 2px;
+  top: 3px;
+  position: absolute;
+  display: none;
+}
+.dndbcs.sheet.actor .ability-scores .ability:hover .config-button {
+  display: block;
+}
+.dndbcs.sheet.actor .ability-scores .ability .ability-modifiers {
+  height: 24px;
+  margin: -8px 0 0;
+}
+.dndbcs.sheet.actor .ability-scores .ability .ability-modifiers span.ability-mod,
+.dndbcs.sheet.actor .ability-scores .ability .ability-modifiers span.ability-save {
+  flex: 0 0 24px;
+  height: 22px;
+  line-height: 22px;
+  font-size: 16px;
+  border-top: 2px groove #eeede0;
+}
+.dndbcs.sheet.actor .ability-scores .ability .ability-modifiers span.ability-mod {
+  border-right: 2px groove #eeede0;
+}
+.dndbcs.sheet.actor .ability-scores .ability .ability-modifiers .ability-proficiency {
+  line-height: 30px;
+}
+.dndbcs.sheet.actor .ability-scores .ability .ability-modifiers span.ability-save {
+  border-left: 2px groove #eeede0;
+}
+.dndbcs.sheet.actor .proficiency-toggle {
+  color: #b5b3a4;
+  font-size: 12px;
+}
+.dndbcs.sheet.actor .proficiency-toggle.disabled {
+  cursor: default;
+  text-shadow: none;
+}
+.dndbcs.sheet.actor .proficient .proficiency-toggle {
+  color: #4b4a44;
+}
+.dndbcs.sheet.actor .locked .proficiency-toggle {
+  color: #b5b3a4;
+  text-shadow: none;
+  cursor: default;
+}
+.dndbcs.sheet.actor ul.skills-list {
+  flex: 0 0 180px;
+  list-style: none;
+  margin: 0 5px 0;
+  padding: 0;
+  border: 2px groove #eeede0;
+  border-radius: 3px;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill {
+  height: 24px;
+  padding: 3px 2px;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill:nth-child(even) {
+  background: rgba(0, 0, 0, 0.05);
+}
+.dndbcs.sheet.actor ul.skills-list li.skill h4 {
+  flex: 1px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 18px;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill .skill-proficiency {
+  flex: 0 0 16px;
+  line-height: 18px;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill .skill-name-controls {
+  position: relative;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill .skill-name-controls .config-button {
+  right: 3px;
+  top: 4px;
+  position: absolute;
+  display: none;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill .skill-name-controls:hover .config-button {
+  display: block;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill .skill-ability {
+  flex: 0 0 26px;
+  text-transform: capitalize;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill .skill-mod {
+  flex: 0 0 20px;
+}
+.dndbcs.sheet.actor ul.skills-list li.skill .skill-passive {
+  flex: 0 0 26px;
+  text-align: center;
+  color: #7a7971;
+}
+.dndbcs.sheet.actor .tag.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 4px;
+}
+.dndbcs.sheet.actor .tag.tool h4 {
+  margin: 0;
+}
+.dndbcs.sheet.actor .counters {
+  flex: none;
+  padding: 5px 0;
+  margin: 0;
+  border-bottom: 2px groove #eeede0;
+}
+.dndbcs.sheet.actor .counters .counter {
+  height: 20px;
+  line-height: 20px;
+}
+.dndbcs.sheet.actor .counters .counter label {
+  cursor: pointer;
+  align-items: center;
+}
+.dndbcs.sheet.actor .counters .counter label input[type=checkbox] {
+  top: unset;
+  flex: none;
+}
+.dndbcs.sheet.actor .counters .counter h4 {
+  flex: auto;
+  margin: 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #4b4a44;
+}
+.dndbcs.sheet.actor .counters .counter .counter-value {
+  flex: none;
+  text-align: right;
+}
+.dndbcs.sheet.actor .counters .counter .counter-value > * {
+  display: inline;
+}
+.dndbcs.sheet.actor .counters .counter input[type="text"],
+.dndbcs.sheet.actor .counters .counter input[type="number"] {
+  height: 20px;
+  max-width: 20px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.dndbcs.sheet.actor .counters .counter input[type="checkbox"] {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  top: 4px;
+}
+.dndbcs.sheet.actor .counters .counter span.sep {
+  font-size: 12px;
+}
+.dndbcs.sheet.actor .center-pane {
+  height: 100%;
+  padding: 0 5px 0 3px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.dndbcs.sheet.actor .traits .form-group,
+.dndbcs.sheet.actor .traits .form-group-stacked {
+  margin: 0 0 3px 0;
+  justify-content: space-between;
+}
+.dndbcs.sheet.actor .traits .config-button {
+  flex: 1;
+}
+.dndbcs.sheet.actor .traits label {
+  flex: none;
+  line-height: 20px;
+  font-weight: bold;
+  margin: 0 10px 0 0;
+}
+.dndbcs.sheet.actor .traits select {
+  max-width: 200px;
+}
+.dndbcs.sheet.actor .traits input {
+  text-align: right;
+}
+.dndbcs.sheet.actor .traits i.fas {
+  float: right;
+  margin-right: 3px;
+  text-align: right;
+  color: #999;
+}
+.dndbcs.sheet.actor .traits i.fas:hover {
+  color: #111;
+  text-shadow: 0 0 10px red;
+}
+.dndbcs.sheet.actor .traits .inactive {
+  color: #7a7971;
+}
+.dndbcs.sheet.actor .tab.features,
+.dndbcs.sheet.actor .tab.inventory,
+.dndbcs.sheet.actor .tab.spellbook {
+  overflow-y: hidden;
+}
+.dndbcs.sheet.actor .inventory-filters {
+  margin: 0 8px;
+  flex: 0 0 20px;
+  justify-content: flex-end;
+}
+.dndbcs.sheet.actor .inventory-filters .attunement {
+  color: #7a7971;
+  font-size: 12px;
+}
+.dndbcs.sheet.actor .inventory-filters .attunement [name="system.attributes.attunement.max"] {
+  display: inline;
+  max-width: 23px;
+  text-align: center;
+}
+.dndbcs.sheet.actor .inventory-filters .currency {
+  flex: 0 0 100%;
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+  font-size: 12px;
+}
+.dndbcs.sheet.actor .inventory-filters .currency label {
+  flex: 0;
+  margin-left: 8px;
+  text-align: right;
+  line-height: 20px;
+  color: #7a7971;
+}
+.dndbcs.sheet.actor .inventory-filters .currency input[type="text"],
+.dndbcs.sheet.actor .inventory-filters .currency input[type="number"] {
+  flex: 0 0 48px;
+  text-align: center;
+  margin-left: 8px;
+  border-bottom: 2px groove #eeede0;
+}
+.dndbcs.sheet.actor .inventory-list {
+  padding: 0 5px;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-name {
+  cursor: pointer;
+  flex: auto;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-name.rollable:hover .item-image {
+  background-image: url("../../../icons/svg/d20-grey.svg") !important;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-name.rollable .item-image:hover {
+  background-image: url("../../../icons/svg/d20-black.svg") !important;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-name i.attuned {
+  color: #44191A;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-name i.not-attuned {
+  color: #7a7971;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-name h4 {
+  line-height: 30px;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-uses input {
+  width: 24px;
+  text-align: center;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-properties {
+  margin-top: 3px;
+}
+.dndbcs.sheet.actor .inventory-list .item .item-recharge {
+  flex: 0 0 80px;
+  text-align: right;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dndbcs.sheet.actor .inventory-list .inventory-header .item-controls a.item-create {
+  flex: 0 0 100%;
+}
+.dndbcs.sheet.actor .inventory-list .item-detail {
+  flex: 0 0 70px;
+  font-size: 12px;
+  text-align: center;
+  border-right: 1px solid #c9c7b8;
+  word-break: break-word;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.dndbcs.sheet.actor .inventory-list .item-detail:last-child {
+  border-right: none;
+}
+.dndbcs.sheet.actor .inventory-list .item-detail.item-action {
+  flex: 0 0 100px;
+}
+.dndbcs.sheet.actor .inventory-list .item-detail.item-quantity {
+  flex: 0 0 40px;
+}
+.dndbcs.sheet.actor .inventory-list .item-detail.attunement {
+  flex: 0 0 24px;
+}
+.dndbcs.sheet.actor .inventory-list .item-weight {
+  flex: 0 0 60px;
+  border-left: 1px solid #c9c7b8;
+  border-right: 1px solid #c9c7b8;
+}
+.dndbcs.sheet.actor .inventory-list .item-controls {
+  flex: 0 0 44px;
+}
+.dndbcs.sheet.actor .inventory-list .item-summary {
+  flex: 0 0 100%;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 0.25em 0.5em;
+  color: #191813;
+  border-top: 1px solid #c9c7b8;
+}
+.dndbcs.sheet.actor .encumbrance {
+  flex: 0 0 12px;
+  background: #7a7971;
+  margin: 1px 15px 0 1px;
+  border: 1px solid #191813;
+  border-radius: 3px;
+  position: relative;
+}
+.dndbcs.sheet.actor .encumbrance .encumbrance-bar {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  background: #6c8aa5;
+  height: 8px;
+  border: 1px solid #cde4ff;
+  border-radius: 2px;
+}
+.dndbcs.sheet.actor .encumbrance .encumbrance-label {
+  height: 10px;
+  padding: 0 5px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 13px;
+  line-height: 12px;
+  text-align: right;
+  color: #EEE;
+  text-shadow: 0 0 5px #000;
+}
+.dndbcs.sheet.actor .encumbrance .encumbrance-breakpoint {
+  display: block;
+  position: absolute;
+}
+.dndbcs.sheet.actor .encumbrance .encumbrance-breakpoint.encumbrance-33 {
+  left: 33%;
+}
+.dndbcs.sheet.actor .encumbrance .encumbrance-breakpoint.encumbrance-66 {
+  left: 66%;
+}
+.dndbcs.sheet.actor .encumbrance .arrow-up {
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 4px solid #666;
+}
+.dndbcs.sheet.actor .encumbrance .arrow-down {
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #666;
+}
+.dndbcs.sheet.actor .encumbrance.encumbered .arrow-up {
+  border-bottom: 4px solid #000;
+}
+.dndbcs.sheet.actor .encumbrance.encumbered .arrow-down {
+  border-top: 4px solid #000;
+}
+.dndbcs.sheet.actor .spellcasting-ability {
+  flex: 0 0 240px;
+  margin: 0;
+}
+.dndbcs.sheet.actor .spellcasting-ability label,
+.dndbcs.sheet.actor .spellcasting-ability span {
+  flex: none;
+}
+.dndbcs.sheet.actor .spellcasting-ability input {
+  flex: 0 0 28px;
+  text-align: center;
+}
+.dndbcs.sheet.actor .spellcasting-ability select {
+  margin: 0 5px;
+  flex: 0 0 120px;
+}
+.dndbcs.sheet.actor .spell-slots,
+.dndbcs.sheet.actor .spell-comps {
+  flex: none;
+  padding: 0 5px;
+  font-size: 12px;
+  color: #7a7971;
+  border-right: 1px solid #c9c7b8;
+}
+.dndbcs.sheet.actor .spell-slots input {
+  display: inline;
+  max-width: 20px;
+}
+.dndbcs.sheet.actor .spell-slots .sep {
+  font-size: 13px;
+  font-weight: normal;
+}
+.dndbcs.sheet.actor .spellbook .spell-uses {
+  padding-right: 5px;
+  text-align: right;
+  color: #7a7971;
+}
+.dndbcs.sheet.actor .spell-school,
+.dndbcs.sheet.actor .spell-action,
+.dndbcs.sheet.actor .spell-target {
+  flex: 0 0 100px;
+  font-size: 12px;
+  color: #7a7971;
+  text-align: center;
+  border-right: 1px solid #c9c7b8;
+}
+.dndbcs.sheet.actor .spell-component {
+  line-height: 14px;
+}
+.dndbcs.sheet.actor .spell-component.tag {
+  display: inline-block;
+  text-align: center;
+  padding-top: 1px;
+  width: 16px;
+  color: #c9c7b8;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.dndbcs.sheet.actor .spellbook-empty .item-controls {
+  flex: 1;
+}
+.dndbcs.sheet.actor .features i.original-class {
+  color: #4b4a44;
+}
+.dndbcs.sheet.actor .features .item-detail select {
+  max-width: 90%;
+}
+.dndbcs.sheet.actor .editor {
+  padding: 0 8px;
+}
+
+
+/*
  * Base styles for Foundry v14.
  *
  * The original sheet was built on top of the dnd5e system's old (v2.x) stylesheet,
@@ -48,6 +1157,7 @@
   font-family: inherit;
   height: auto;
   min-height: 0;
+  line-height: normal;
   padding: 1px 3px;
   outline: none;
 }
@@ -70,4 +1180,72 @@
   text-align: center;
   font-style: italic;
   color: #7a7971;
+}
+
+/* Item rows: filtering, expandable descriptions and small icons. */
+.dndbcs.sheet.actor.character li.item.filtered {
+  display: none;
+}
+
+.dndbcs.sheet.actor.character li.item {
+  flex-wrap: wrap;
+}
+
+.dndbcs.sheet.actor.character li.item > .item-description {
+  flex: 0 0 100%;
+  font-size: 13px;
+  padding: 0 4px;
+}
+
+.dndbcs.sheet.actor.character li.item.collapsed > .item-description {
+  display: none;
+}
+
+.dndbcs.sheet.actor.character .dndbcs-expand-icon {
+  display: none;
+}
+
+.dndbcs.sheet.actor.character img.dndbcs-spell-tag,
+.dndbcs.sheet.actor.character .filter-spellbook img {
+  border: none;
+  height: 14px;
+  width: auto;
+  vertical-align: text-top;
+}
+
+.dndbcs.sheet.actor.character .filter-item {
+  cursor: pointer;
+}
+
+.dndbcs.sheet.actor.character .encumbrance {
+  position: relative;
+  height: 20px;
+  margin: 6px 4px;
+  border: 1px solid #7a7971;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dndbcs.sheet.actor.character .encumbrance .encumbrance-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #c53131;
+  opacity: 0.6;
+}
+
+.dndbcs.sheet.actor.character .encumbrance.encumbered .encumbrance-bar {
+  background: #8b0000;
+  opacity: 0.9;
+}
+
+.dndbcs.sheet.actor.character .encumbrance label {
+  position: relative;
+  display: block;
+  text-align: center;
+  line-height: 18px;
+  font-size: 12px;
+}
+
+.dndbcs.sheet.actor.character .dndbcs-biography prose-mirror {
+  height: 100%;
 }

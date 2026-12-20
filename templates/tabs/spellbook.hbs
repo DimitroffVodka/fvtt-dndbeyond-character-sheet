@@ -1,0 +1,48 @@
+<dnd5e-inventory class="dndbcs-list" data-list="spellbook">
+    <div class="inventory-filters spellbook-filters">
+        {{> "dndbcs.action-filters" list="spellbook"}}
+        <ul class="filter-list flexrow filter-spellbook" data-filter="spellbook">
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="concentration">
+                <img src="modules/dndbeyond-character-sheet/images/concentration.png" alt="" />
+                {{localize "DND5E.Concentration"}}
+            </li>
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="ritual">
+                <img src="modules/dndbeyond-character-sheet/images/ritual.png" alt="" />
+                {{localize "DND5E.Ritual"}}
+            </li>
+            <li class="filter-item" data-action="dndbcsFilter" data-filter="prepared">{{localize "DND5E.Prepared"}}</li>
+            <li class="filter-search">
+                <input class="filter-item dndbcs-search" type="text" data-list="spellbook"
+                       placeholder="{{localize 'DNDBCS.Search'}}" />
+            </li>
+        </ul>
+        <div class="form-group spellcasting-ability">
+            <label><h4>{{localize "DND5E.SpellDC"}} <b>{{system.attributes.spell.dc}}</b></h4></label>
+            <label><h4>{{localize "DND5E.Ability"}}</h4></label>
+            <select name="system.attributes.spellcasting">
+                {{selectOptions dndbcs.spellcastingAbilities selected=source.attributes.spellcasting blank=(localize "DND5E.None")}}
+            </select>
+        </div>
+    </div>
+
+    <ol class="items-list inventory-list">
+        {{#each dndbcs.lists.spellbook as |section|}}
+        {{> "dndbcs.spell-header" section=section editable=true create=true}}
+        <ol class="item-list">
+            {{#each section.rows as |row|}}
+            {{> "dndbcs.spell-row" row=row}}
+            {{/each}}
+        </ol>
+        {{else}}
+        <li class="item flexrow inventory-header spellbook-header spellbook-empty">
+            {{#if @root.owner}}
+            <div class="item-controls">
+                <a class="item-control item-create" data-action="dndbcsCreateItem" data-type="spell" data-level="0">
+                    <i class="fas fa-plus"></i> {{localize "DND5E.SpellAdd"}}
+                </a>
+            </div>
+            {{/if}}
+        </li>
+        {{/each}}
+    </ol>
+</dnd5e-inventory>

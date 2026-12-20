@@ -1,0 +1,42 @@
+<div class="dndbcs-effects">
+    <ol class="items-list inventory-list effects-list">
+        {{#each dndbcs.effects as |section|}}
+        <li class="inventory-header flexrow">
+            <h3 class="item-name flexrow">{{section.label}}</h3>
+            <div class="item-detail effect-source">{{localize "DND5E.SOURCE.FIELDS.source.label"}}</div>
+            <div class="item-detail effect-duration">{{localize "DND5E.Duration"}}</div>
+            {{#if @root.owner}}
+            <div class="item-controls">
+                {{#unless section.disabled}}
+                <a class="item-control effect-create" data-action="dndbcsEffect" data-op="create"
+                   data-effect-type="{{section.type}}"><i class="fas fa-plus"></i> {{localize "DND5E.Add"}}</a>
+                {{/unless}}
+            </div>
+            {{/if}}
+        </li>
+        <ol class="item-list">
+            {{#each section.effects as |effect|}}
+            <li class="item effect flexrow" data-effect-id="{{effect.id}}" data-parent-id="{{effect.parentId}}">
+                <div class="item-name flexrow">
+                    <div class="item-image" style="background-image: url('{{effect.img}}')"></div>
+                    <h4>{{effect.name}}</h4>
+                </div>
+                <div class="item-detail effect-source">{{effect.source}}</div>
+                <div class="item-detail effect-duration">{{effect.duration}}</div>
+                {{#if @root.owner}}
+                <div class="item-controls">
+                    <a class="item-control" data-action="dndbcsEffect" data-op="toggle"
+                       data-tooltip="{{#if effect.disabled}}DND5E.EffectEnable{{else}}DND5E.EffectDisable{{/if}}">
+                        <i class="fas {{#if effect.disabled}}fa-check{{else}}fa-times{{/if}}"></i></a>
+                    <a class="item-control" data-action="dndbcsEffect" data-op="edit" data-tooltip="DND5E.EffectEdit">
+                        <i class="fas fa-edit"></i></a>
+                    <a class="item-control" data-action="dndbcsEffect" data-op="delete" data-tooltip="DND5E.EffectDelete">
+                        <i class="fas fa-trash"></i></a>
+                </div>
+                {{/if}}
+            </li>
+            {{/each}}
+        </ol>
+        {{/each}}
+    </ol>
+</div>

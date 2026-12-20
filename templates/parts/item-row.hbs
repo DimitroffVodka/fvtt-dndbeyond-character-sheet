@@ -1,0 +1,18 @@
+{{!-- One inventory or feature row. Columns depend on the section. --}}
+<li class="item flexrow collapsible {{#unless row.isExpanded}}collapsed{{/unless}} {{#if row.uses.isOnCooldown}}depleted{{/if}}"
+    data-item-id="{{row.id}}" data-uuid="{{row.uuid}}" data-activation="{{row.filterTypes}}">
+    {{> "dndbcs.item-name" row=row}}
+
+    {{#if physical}}
+    <div class="item-detail item-weight">{{#if row.weight}}{{row.weight}} {{@root.dndbcs.weightUnit}}{{/if}}</div>
+    <div class="item-detail item-equipped">{{#if row.equipped}}{{localize "DND5E.Equipped"}}{{/if}}</div>
+    {{/if}}
+
+    {{#if usage}}
+    <div class="item-detail item-uses">{{> "dndbcs.item-uses" row=row}}</div>
+    <div class="item-detail item-action">{{row.activation}}</div>
+    {{/if}}
+
+    {{> "dndbcs.item-controls" row=row equip=physical}}
+    {{> "dndbcs.item-description" row=row}}
+</li>

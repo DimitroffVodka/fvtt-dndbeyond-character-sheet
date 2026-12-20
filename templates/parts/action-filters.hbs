@@ -1,0 +1,14 @@
+{{!-- Action / Bonus Action / Reaction filter buttons. --}}
+<div class="action-filters">
+    <ul class="filter-list flexrow" data-filter="{{list}}">
+        <li class="filter-item" data-action="dndbcsFilter" data-filter="action">{{localize "DND5E.Action"}}</li>
+        <li class="filter-item" data-action="dndbcsFilter" data-filter="bonus">{{localize "DND5E.BonusAction"}}</li>
+        <li class="filter-item" data-action="dndbcsFilter" data-filter="reaction">{{localize "DND5E.Reaction"}}</li>
+        {{#if search}}
+        <li class="filter-search">
+            <input class="filter-item dndbcs-search" type="text" data-list="{{list}}"
+                   placeholder="{{localize 'DNDBCS.Search'}}" />
+        </li>
+        {{/if}}
+    </ul>
+</div>

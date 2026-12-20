@@ -1,0 +1,42 @@
+<dnd5e-inventory class="dndbcs-list" data-list="features">
+    {{> "dndbcs.action-filters" list="features" search=true}}
+    <ol class="items-list inventory-list">
+        {{#each dndbcs.lists.features as |section|}}
+        <li class="inventory-header flexrow">
+            <h3 class="item-name flexrow">{{localize section.label}}</h3>
+            {{#if section.hasActions}}
+            <div class="item-detail item-uses">{{localize "DND5E.Uses"}}</div>
+            <div class="item-detail item-action">{{localize "DND5E.Usage"}}</div>
+            {{else if section.isClass}}
+            <div class="item-detail player-class">{{localize "DND5E.Subclass"}}</div>
+            <div class="item-detail">{{localize "DND5E.Level"}}</div>
+            {{/if}}
+            {{#if @root.owner}}
+            <div class="item-controls">
+                {{#if section.hasActions}}
+                <a class="item-control item-create" data-action="dndbcsCreateItem" data-type="feat">
+                    <i class="fas fa-plus"></i> {{localize "DND5E.Add"}}
+                </a>
+                {{/if}}
+            </div>
+            {{/if}}
+        </li>
+        <ol class="item-list">
+            {{#each section.rows as |row|}}
+            {{#if section.isClass}}
+            <li class="item flexrow collapsible {{#unless row.isExpanded}}collapsed{{/unless}}"
+                data-item-id="{{row.id}}" data-uuid="{{row.uuid}}" data-activation="">
+                {{> "dndbcs.item-name" row=row}}
+                <div class="item-detail player-class">{{row.subclass}}</div>
+                <div class="item-detail item-action">{{localize "DND5E.LevelNumber" level=row.level}}</div>
+                {{> "dndbcs.item-controls" row=row}}
+                {{> "dndbcs.item-description" row=row}}
+            </li>
+            {{else}}
+            {{> "dndbcs.item-row" row=row usage=section.hasActions}}
+            {{/if}}
+            {{/each}}
+        </ol>
+        {{/each}}
+    </ol>
+</dnd5e-inventory>

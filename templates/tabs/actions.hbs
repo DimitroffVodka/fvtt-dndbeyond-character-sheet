@@ -1,0 +1,44 @@
+<dnd5e-inventory class="dndbcs-list" data-list="actions">
+    {{> "dndbcs.action-filters" list="actions"}}
+    <ol class="items-list inventory-list">
+
+        {{!-- Equipped items --}}
+        <li class="inventory-header flexrow">
+            <h3 class="item-name flexrow">{{localize "DND5E.Inventory"}}</h3>
+            <div class="item-detail item-weight">{{localize "DND5E.Weight"}}</div>
+            <div class="item-detail item-equipped">{{localize "DND5E.Equipped"}}</div>
+            <div class="item-detail item-uses">{{localize "DND5E.Charges"}}</div>
+            <div class="item-detail item-action">{{localize "DND5E.Usage"}}</div>
+            <div class="item-controls"></div>
+        </li>
+        <ol class="item-list">
+            {{#each dndbcs.lists.actions.inventory as |row|}}
+            {{> "dndbcs.item-row" row=row physical=true usage=true}}
+            {{/each}}
+        </ol>
+
+        {{!-- Active features --}}
+        <li class="inventory-header flexrow">
+            <h3 class="item-name flexrow">{{localize "DND5E.FeatureActive"}}</h3>
+            <div class="item-detail item-uses">{{localize "DND5E.Uses"}}</div>
+            <div class="item-detail item-action">{{localize "DND5E.Usage"}}</div>
+            <div class="item-controls"></div>
+        </li>
+        <ol class="item-list">
+            {{#each dndbcs.lists.actions.features as |row|}}
+            {{> "dndbcs.item-row" row=row usage=true}}
+            {{/each}}
+        </ol>
+
+        {{!-- Spells that are ready to cast --}}
+        {{#each dndbcs.lists.actions.spells as |section|}}
+        {{> "dndbcs.spell-header" section=section editable=false}}
+        <ol class="item-list">
+            {{#each section.rows as |row|}}
+            {{> "dndbcs.spell-row" row=row}}
+            {{/each}}
+        </ol>
+        {{/each}}
+
+    </ol>
+</dnd5e-inventory>

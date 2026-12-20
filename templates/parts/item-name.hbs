@@ -1,0 +1,14 @@
+{{!-- Item image (click to use) and name (click to show the description). --}}
+<div class="item-name flexrow rollable">
+    <div class="item-image item-action" data-action="use" style="background-image: url('{{row.img}}')"
+         data-tooltip="DND5E.ItemUse"></div>
+    <h4 class="item-action" data-action="toggleExpand">
+        <i class="dndbcs-expand-icon fas {{#if row.isExpanded}}fa-compress{{else}}fa-expand{{/if}}" inert></i>
+        {{row.name~}}
+        {{~#if row.isStack}} ({{row.quantity}}){{/if}}
+        {{#if (eq row.attunement "required")}}<i class="fas fa-sun attunement-required" data-tooltip="DND5E.AttunementRequired"></i>{{/if}}
+        {{#if (eq row.attunement "attuned")}}<i class="fas fa-sun attuned" data-tooltip="DND5E.AttunementAttuned"></i>{{/if}}
+        {{#if row.concentration}}<img class="dndbcs-spell-tag" src="modules/dndbeyond-character-sheet/images/concentration.png" data-tooltip="DND5E.Concentration" alt="" />{{/if}}
+        {{#if row.ritual}}<img class="dndbcs-spell-tag" src="modules/dndbeyond-character-sheet/images/ritual.png" data-tooltip="DND5E.Ritual" alt="" />{{/if}}
+    </h4>
+</div>

@@ -1,0 +1,22 @@
+<div class="dndbcs-biography flexrow">
+    <div class="characteristics flexcol">
+        <label>{{localize "DND5E.Appearance"}}</label>
+        <textarea name="system.details.appearance">{{source.details.appearance}}</textarea>
+        <label>{{localize "DND5E.PersonalityTraits"}}</label>
+        <textarea name="system.details.trait">{{source.details.trait}}</textarea>
+        <label>{{localize "DND5E.Ideals"}}</label>
+        <textarea name="system.details.ideal">{{source.details.ideal}}</textarea>
+        <label>{{localize "DND5E.Bonds"}}</label>
+        <textarea name="system.details.bond">{{source.details.bond}}</textarea>
+        <label>{{localize "DND5E.Flaws"}}</label>
+        <textarea name="system.details.flaw">{{source.details.flaw}}</textarea>
+    </div>
+    <div class="biography">
+        {{#if owner}}
+        <prose-mirror name="system.details.biography.value" value="{{source.details.biography.value}}"
+                      document-uuid="{{actor.uuid}}"></prose-mirror>
+        {{else}}
+        <div class="editor"><div class="editor-content">{{{enriched.value}}}</div></div>
+        {{/if}}
+    </div>
+</div>

@@ -134,7 +134,7 @@
                             </h4>
                             <div class="ability-box">
                                 <div class="ability-value multiple">
-                                    <input name="system.attributes.hp.value" type="text" inputmode="numeric"
+                                    <input name="system.attributes.hp.value" data-name="system.attributes.hp.value" type="text" inputmode="numeric"
                                            value="{{system.attributes.hp.value}}" placeholder="10" />
                                     <span class="sep"> / </span>
                                     <span class="hp-max" style="font-weight: bold;">{{system.attributes.hp.max}}</span>
@@ -359,11 +359,24 @@
 
                 {{!-- Sheet Body --}}
                 <section class="sheet-body dndbcs-tab-body">
-                    {{#each tabs as |tab|}}
-                    <div class="tab {{tab.id}} flexcol {{tab.cssClass}}" data-group="primary" data-tab="{{tab.id}}">
-                        <p class="dndbcs-placeholder">{{localize "DNDBCS.TabPending"}}</p>
+                    <div class="tab actions flexcol {{tabs.actions.cssClass}}" data-group="primary" data-tab="actions">
+                        {{> "dndbcs.tab-actions"}}
                     </div>
-                    {{/each}}
+                    <div class="tab inventory flexcol {{tabs.inventory.cssClass}}" data-group="primary" data-tab="inventory">
+                        {{> "dndbcs.tab-inventory"}}
+                    </div>
+                    <div class="tab features flexcol {{tabs.features.cssClass}}" data-group="primary" data-tab="features">
+                        {{> "dndbcs.tab-features"}}
+                    </div>
+                    <div class="tab spellbook flexcol {{tabs.spellbook.cssClass}}" data-group="primary" data-tab="spellbook">
+                        {{> "dndbcs.tab-spellbook"}}
+                    </div>
+                    <div class="tab effects flexcol {{tabs.effects.cssClass}}" data-group="primary" data-tab="effects">
+                        {{> "dndbcs.tab-effects"}}
+                    </div>
+                    <div class="tab biography flexrow {{tabs.biography.cssClass}}" data-group="primary" data-tab="biography">
+                        {{> "dndbcs.tab-biography"}}
+                    </div>
                 </section>
 
             </div>

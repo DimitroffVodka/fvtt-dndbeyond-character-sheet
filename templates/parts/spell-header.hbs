@@ -1,0 +1,28 @@
+<li class="item flexrow inventory-header spellbook-header">
+    <div class="item-name flexrow"><h3>{{localize section.label}}</h3></div>
+    <div class="spell-slots">
+        {{#if section.usesSlots}}
+        <input type="text" inputmode="numeric" name="system.spells.{{section.slot}}.value"
+               value="{{section.slots.value}}" placeholder="0" />
+        <span class="sep"> / </span>
+        <span class="spell-max">{{section.slots.max}}</span>
+        {{#if editable}}
+        <a class="slot-max-override" data-action="showConfiguration" data-config="spellSlots"
+           data-tooltip="DND5E.SpellSlotsConfig"><i class="fas fa-edit"></i></a>
+        {{/if}}
+        {{else}}
+        <span class="spell-slots">&infin;</span><span class="sep"> / </span><span class="spell-max">&infin;</span>
+        {{/if}}
+    </div>
+    <div class="spell-school">{{localize "DND5E.SpellSchool"}}</div>
+    <div class="spell-target">{{localize "DND5E.SpellTarget"}}</div>
+    <div class="spell-action">{{localize "DND5E.Usage"}}</div>
+    <div class="item-controls">
+        {{#if create}}{{#if @root.owner}}
+        <a class="item-control item-create" data-action="dndbcsCreateItem" data-type="spell"
+           data-level="{{section.dataset.level}}" data-method="{{section.dataset.method}}">
+            <i class="fas fa-plus"></i> {{localize "DND5E.Add"}}
+        </a>
+        {{/if}}{{/if}}
+    </div>
+</li>
