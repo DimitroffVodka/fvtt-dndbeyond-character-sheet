@@ -1303,3 +1303,38 @@
 .dndbcs.sheet.actor.character .sheet-header .experience > span {
   flex: 0 0 auto;
 }
+
+/*
+ * The header scrolls sideways when the window is too narrow (original behaviour).
+ * At the default width the Proficiencies box was 7px too wide and caused a scrollbar,
+ * so let it shrink a little.
+ */
+.dndbcs.sheet.actor.character .flex-body.sheet-header .flex-column.col4 {
+  flex: 1 1 280px;
+  min-width: 280px;
+}
+
+/* The tab box: the tab buttons stay put and only the list below them scrolls. */
+.dndbcs.sheet.actor.character .sheet-body .flex-column.col5 .ability-box {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dndbcs.sheet.actor.character .sheet-body .flex-column.col5 .ability-box > nav.sheet-navigation {
+  flex: 0 0 auto;
+}
+
+.dndbcs.sheet.actor.character .sheet-body .flex-column.col5 .ability-box section.dndbcs-tab-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 0;
+}
+
+.dndbcs.sheet.actor.character .dndbcs-tab-body > .tab {
+  height: auto;
+  min-height: 100%;
+}
